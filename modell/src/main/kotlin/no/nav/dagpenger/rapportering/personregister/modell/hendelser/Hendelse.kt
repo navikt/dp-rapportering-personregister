@@ -8,9 +8,9 @@ import java.util.UUID
 interface Hendelse {
     val korrelasjonsId: UUID
     val ident: String
-    val dato: LocalDateTime
-    val startDato: LocalDateTime
-    val sluttDato: LocalDateTime?
+    val motattTidspunkt: LocalDateTime
+    val startTidspunkt: LocalDateTime
+    val sluttTidspunkt: LocalDateTime?
     val kilde: Kildesystem
     val referanseId: String
 

@@ -71,8 +71,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
             Person("12345678901").apply {
                 this.hendelser.addAll(
                     listOf(
-                        lagVedtakhendelse(dato = tidspunktFeilenOppsto.plusMinutes(1), utfall = true),
-                        lagVedtakhendelse(dato = tidspunktFeilenOppsto.plusMinutes(10), utfall = false),
+                        lagVedtakhendelse(tidspunkt = tidspunktFeilenOppsto.plusMinutes(1), utfall = true),
+                        lagVedtakhendelse(tidspunkt = tidspunktFeilenOppsto.plusMinutes(10), utfall = false),
                     ),
                 )
             }
@@ -98,8 +98,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
             Person("12345678901").apply {
                 this.hendelser.addAll(
                     listOf(
-                        lagVedtakhendelse(dato = tidspunktFeilenOppsto.minusMinutes(1), utfall = true),
-                        lagVedtakhendelse(dato = tidspunktFeilenOppsto.plusMinutes(10), utfall = false),
+                        lagVedtakhendelse(tidspunkt = tidspunktFeilenOppsto.minusMinutes(1), utfall = true),
+                        lagVedtakhendelse(tidspunkt = tidspunktFeilenOppsto.plusMinutes(10), utfall = false),
                     ),
                 )
             }
@@ -125,8 +125,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
             Person("12345678901").apply {
                 this.hendelser.addAll(
                     listOf(
-                        lagVedtakhendelse(dato = tidspunktFeilenOppsto.minusMinutes(1), utfall = false),
-                        lagVedtakhendelse(dato = tidspunktFeilenBleFikset.plusMinutes(1), utfall = false),
+                        lagVedtakhendelse(tidspunkt = tidspunktFeilenOppsto.minusMinutes(1), utfall = false),
+                        lagVedtakhendelse(tidspunkt = tidspunktFeilenBleFikset.plusMinutes(1), utfall = false),
                     ),
                 )
             }
@@ -149,7 +149,7 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
     @Suppress("ktlint:standard:max-line-length")
     fun `migrerMeldekort kaller personObserverMeldekortregister hvis bruker har VedtakHendelse med utfall = false mottat i tidsrommet feilen oppsto`() {
         val vedtakhendelse =
-            lagVedtakhendelse(dato = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
         val person =
             Person("12345678901").apply {
                 this.hendelser.add(
@@ -163,8 +163,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
         verify(exactly = 1) {
             personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                 person = person,
-                fraOgMed = vedtakhendelse.startDato,
-                tilOgMed = vedtakhendelse.sluttDato,
+                fraOgMed = vedtakhendelse.startTidspunkt,
+                tilOgMed = vedtakhendelse.sluttTidspunkt,
                 harRett = vedtakhendelse.utfall,
                 korrelasjonsId = any(),
             )
@@ -175,9 +175,9 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
     @Suppress("ktlint:standard:max-line-length")
     fun `migrerMeldekort kaller personObserverMeldekortregister med den eldste Vedtakhendelsen hvis bruker har flere VedtakHendelser med utfall = false, og mottat i tidsrommet feilen oppsto`() {
         val nyesteVedtakhendelse =
-            lagVedtakhendelse(dato = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
         val eldsteVedtakhendelse =
-            lagVedtakhendelse(dato = tidspunktFeilenOppsto.plusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenOppsto.plusMinutes(1), utfall = false)
         val person =
             Person("12345678901").apply {
                 this.hendelser.addAll(listOf(nyesteVedtakhendelse, eldsteVedtakhendelse))
@@ -189,8 +189,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
         verify(exactly = 1) {
             personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                 person = person,
-                fraOgMed = eldsteVedtakhendelse.startDato,
-                tilOgMed = eldsteVedtakhendelse.sluttDato,
+                fraOgMed = eldsteVedtakhendelse.startTidspunkt,
+                tilOgMed = eldsteVedtakhendelse.sluttTidspunkt,
                 harRett = eldsteVedtakhendelse.utfall,
                 korrelasjonsId = any(),
             )
@@ -201,7 +201,7 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
     @Suppress("ktlint:standard:max-line-length")
     fun `migrerMeldekort kaller personObserverMeldekortregister hvis bruker har VedtakHendelse med utfall = false og andre hendelser mottat i tidsrommet feilen oppsto`() {
         val vedtakhendelse =
-            lagVedtakhendelse(dato = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
         val person =
             Person("12345678901").apply {
                 this.hendelser.addAll(
@@ -215,8 +215,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
         verify(exactly = 1) {
             personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                 person = person,
-                fraOgMed = vedtakhendelse.startDato,
-                tilOgMed = vedtakhendelse.sluttDato,
+                fraOgMed = vedtakhendelse.startTidspunkt,
+                tilOgMed = vedtakhendelse.sluttTidspunkt,
                 harRett = vedtakhendelse.utfall,
                 korrelasjonsId = any(),
             )
@@ -227,7 +227,7 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
     @Suppress("ktlint:standard:max-line-length")
     fun `migrerMeldekort kaller personObserverMeldekortregister hvis bruker har VedtakHendelse med utfall = false mottat i tidsrommet feilen oppsto og andre hendelser utenfor tidsrommet`() {
         val vedtakhendelse =
-            lagVedtakhendelse(dato = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
         val person =
             Person("12345678901").apply {
                 this.hendelser.addAll(
@@ -241,8 +241,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
         verify(exactly = 1) {
             personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                 person = person,
-                fraOgMed = vedtakhendelse.startDato,
-                tilOgMed = vedtakhendelse.sluttDato,
+                fraOgMed = vedtakhendelse.startTidspunkt,
+                tilOgMed = vedtakhendelse.sluttTidspunkt,
                 harRett = vedtakhendelse.utfall,
                 korrelasjonsId = any(),
             )
@@ -253,7 +253,7 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
     @Suppress("ktlint:standard:max-line-length")
     fun `migrerMeldekort kaller personObserverMeldekortregister bare en gang selv om bruker som har VedtakHendelse med utfall = false i tidsrommet feilen oppsto forekommer flere ganmger i listen`() {
         val vedtakhendelse =
-            lagVedtakhendelse(dato = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
         val person = Person("12345678901").apply { this.hendelser.add(vedtakhendelse) }
         every { personRepository.hentPerson(23L) } returns person
 
@@ -262,8 +262,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
         verify(exactly = 1) {
             personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                 person = person,
-                fraOgMed = vedtakhendelse.startDato,
-                tilOgMed = vedtakhendelse.sluttDato,
+                fraOgMed = vedtakhendelse.startTidspunkt,
+                tilOgMed = vedtakhendelse.sluttTidspunkt,
                 harRett = vedtakhendelse.utfall,
                 korrelasjonsId = any(),
             )
@@ -274,9 +274,9 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
     @Suppress("ktlint:standard:max-line-length")
     fun `migrerMeldekort kaller personObserverMeldekortregister bare en gang per bruker i listen som har VedtakHendelse med utfall = false i tidsrommet feilen`() {
         val vedtakhendelse1 =
-            lagVedtakhendelse(dato = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenBleFikset.minusMinutes(1), utfall = false)
         val vedtakhendelse2 =
-            lagVedtakhendelse(dato = tidspunktFeilenOppsto.plusMinutes(1), utfall = false)
+            lagVedtakhendelse(tidspunkt = tidspunktFeilenOppsto.plusMinutes(1), utfall = false)
         val person1 = Person("12345678901").apply { this.hendelser.add(vedtakhendelse1) }
         val person2 = Person("12345678901").apply { this.hendelser.add(vedtakhendelse2) }
         every { personRepository.hentPerson(1L) } returns person1
@@ -287,8 +287,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
         verify(exactly = 1) {
             personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                 person = person1,
-                fraOgMed = vedtakhendelse1.startDato,
-                tilOgMed = vedtakhendelse1.sluttDato,
+                fraOgMed = vedtakhendelse1.startTidspunkt,
+                tilOgMed = vedtakhendelse1.sluttTidspunkt,
                 harRett = vedtakhendelse1.utfall,
                 korrelasjonsId = any(),
             )
@@ -296,8 +296,8 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
         verify(exactly = 1) {
             personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                 person = person2,
-                fraOgMed = vedtakhendelse2.startDato,
-                tilOgMed = vedtakhendelse2.sluttDato,
+                fraOgMed = vedtakhendelse2.startTidspunkt,
+                tilOgMed = vedtakhendelse2.sluttTidspunkt,
                 harRett = vedtakhendelse2.utfall,
                 korrelasjonsId = any(),
             )
@@ -305,25 +305,25 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagServiceTest {
     }
 
     private fun lagVedtakhendelse(
-        dato: LocalDateTime,
+        tidspunkt: LocalDateTime,
         utfall: Boolean,
     ): VedtakHendelse =
         VedtakHendelse(
-            newUuid(),
-            "12345678901",
-            dato = dato,
-            startDato = now(),
+            korrelasjonsId = newUuid(),
+            ident = "12345678901",
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = now(),
             referanseId = newUuid().toString(),
             utfall = utfall,
             behandlingskjedeId = newUuid().toString(),
         )
 
-    private fun lagEnAnnenTypeHendelse(dato: LocalDateTime): SøknadHendelse =
+    private fun lagEnAnnenTypeHendelse(tidspunkt: LocalDateTime): SøknadHendelse =
         SøknadHendelse(
-            newUuid(),
-            "12345678901",
-            dato = dato,
-            startDato = now(),
+            korrelasjonsId = newUuid(),
+            ident = "12345678901",
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = now(),
             referanseId = newUuid().toString(),
         )
 

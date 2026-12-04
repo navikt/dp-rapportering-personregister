@@ -30,14 +30,14 @@ class PersonObserverMeldekortregisterTest {
         val personId = 1234L
         val ident = "12345678910"
         val person = Person(ident)
-        val startDato = LocalDateTime.now().minusDays(1)
+        val startTidspunkt = LocalDateTime.now().minusDays(1)
 
         val personRepository = mockk<PersonRepository>(relaxed = true)
         every { personRepository.hentPersonId(eq(ident)) } returns personId
 
         val personObserverMeldekortregister = PersonObserverMeldekortregister(personRepository, meldingerRepository)
 
-        personObserverMeldekortregister.sendStartMeldingTilMeldekortregister(person, startDato, null, korrelasjonsId)
+        personObserverMeldekortregister.sendStartMeldingTilMeldekortregister(person, startTidspunkt, null, korrelasjonsId)
 
         testRapid.inspektør.size shouldBe 1
 
@@ -45,7 +45,7 @@ class PersonObserverMeldekortregisterTest {
         melding["@event_name"].asString() shouldBe "meldekortoppretting"
         melding["personId"].asLong() shouldBe personId
         melding["ident"].asString() shouldBe ident
-        melding["fraOgMed"].asLocalDateTime() shouldBe startDato
+        melding["fraOgMed"].asLocalDateTime() shouldBe startTidspunkt
         melding["tilOgMed"] shouldBe null
         melding["harRett"].asBoolean() shouldBe true
         melding["handling"].asString() shouldBe "START"

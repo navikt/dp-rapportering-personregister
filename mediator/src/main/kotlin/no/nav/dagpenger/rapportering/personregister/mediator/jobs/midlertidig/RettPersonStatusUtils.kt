@@ -33,8 +33,8 @@ fun beregnMeldepliktStatus(person: Person) =
         .filter { it is MeldepliktHendelse || it is PersonSynkroniseringHendelse }
         .sortedWith { a, b ->
             when {
-                !a.startDato.isEqual(b.startDato) -> b.startDato.compareTo(a.startDato)
-                else -> b.dato.compareTo(a.dato)
+                !a.startTidspunkt.isEqual(b.startTidspunkt) -> b.startTidspunkt.compareTo(a.startTidspunkt)
+                else -> b.motattTidspunkt.compareTo(a.motattTidspunkt)
             }
         }.firstOrNull()
         ?.let {
@@ -50,8 +50,8 @@ fun beregnMeldegruppeStatus(person: Person) =
         .filter { it is DagpengerMeldegruppeHendelse || it is AnnenMeldegruppeHendelse || it is PersonSynkroniseringHendelse }
         .sortedWith { a, b ->
             when {
-                !a.startDato.isEqual(b.startDato) -> b.startDato.compareTo(a.startDato)
-                else -> b.dato.compareTo(a.dato)
+                !a.startTidspunkt.isEqual(b.startTidspunkt) -> b.startTidspunkt.compareTo(a.startTidspunkt)
+                else -> b.motattTidspunkt.compareTo(a.motattTidspunkt)
             }
         }.firstOrNull()
         ?.let {
@@ -132,8 +132,8 @@ private fun Person.harPersonsynkroniseringSomSisteHendelse(): Boolean =
         .takeIf { it.isNotEmpty() }
         ?.sortedWith { a, b ->
             when {
-                !a.startDato.isEqual(b.startDato) -> b.startDato.compareTo(a.startDato)
-                else -> b.dato.compareTo(a.dato)
+                !a.startTidspunkt.isEqual(b.startTidspunkt) -> b.startTidspunkt.compareTo(a.startTidspunkt)
+                else -> b.motattTidspunkt.compareTo(a.motattTidspunkt)
             }
         }?.firstOrNull()
         ?.let { it is PersonSynkroniseringHendelse }
@@ -158,8 +158,8 @@ private fun Person.oppfyllerVedKunMeldegruppeOgPersonsynkroniseringHendelse(): B
                         it is SøknadHendelse
                 }.sortedWith { a, b ->
                     when {
-                        !a.startDato.isEqual(b.startDato) -> b.startDato.compareTo(a.startDato)
-                        else -> b.dato.compareTo(a.dato)
+                        !a.startTidspunkt.isEqual(b.startTidspunkt) -> b.startTidspunkt.compareTo(a.startTidspunkt)
+                        else -> b.motattTidspunkt.compareTo(a.motattTidspunkt)
                     }
                 }.firstOrNull()
 
@@ -181,8 +181,8 @@ fun harPersonsynkroniseringAvvik(person: Person): Boolean {
                 .filter { it is DagpengerMeldegruppeHendelse || it is AnnenMeldegruppeHendelse }
                 .sortedWith { a, b ->
                     when {
-                        !a.startDato.isEqual(b.startDato) -> b.startDato.compareTo(a.startDato)
-                        !a.dato.isEqual(b.dato) -> b.dato.compareTo(a.dato)
+                        !a.startTidspunkt.isEqual(b.startTidspunkt) -> b.startTidspunkt.compareTo(a.startTidspunkt)
+                        !a.motattTidspunkt.isEqual(b.motattTidspunkt) -> b.motattTidspunkt.compareTo(a.motattTidspunkt)
                         a is DagpengerMeldegruppeHendelse && b is AnnenMeldegruppeHendelse -> -1
                         b is DagpengerMeldegruppeHendelse && a is AnnenMeldegruppeHendelse -> 1
                         else -> 0
@@ -206,11 +206,11 @@ fun harPersonsynkroniseringAvvik(person: Person): Boolean {
 fun rettPersonSynkroniseringAvvik(person: Person) {
     person.hendelser
         .filterIsInstance<AnnenMeldegruppeHendelse>()
-        .maxByOrNull { it.startDato }
+        .maxByOrNull { it.startTidspunkt }
         ?.let { annenMeldegruppeHendelse ->
             person.hendelser.removeIf { hendelse ->
                 hendelse is PersonSynkroniseringHendelse &&
-                    hendelse.startDato > annenMeldegruppeHendelse.startDato
+                    hendelse.startTidspunkt > annenMeldegruppeHendelse.startTidspunkt
             }
         }
 }

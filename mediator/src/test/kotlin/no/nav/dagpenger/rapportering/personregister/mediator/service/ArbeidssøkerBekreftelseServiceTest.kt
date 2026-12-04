@@ -156,8 +156,8 @@ class ArbeidssøkerBekreftelseServiceTest {
                     Arbeidssøkerperiode(
                         periodeId = UUID.randomUUID(),
                         ident = ident,
-                        startet = LocalDateTime.now().minusDays(2),
-                        avsluttet = null,
+                        startTidspunkt = LocalDateTime.now().minusDays(2),
+                        sluttTidspunkt = null,
                         overtattBekreftelse = dpHarAnsvarForArbeidssøkerbekreftelse,
                         årsakTilUtmelding = UTMELDT_I_ARBEIDSSØKERREGISTERET,
                     ),

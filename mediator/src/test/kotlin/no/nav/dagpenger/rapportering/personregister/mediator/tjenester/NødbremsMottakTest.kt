@@ -49,8 +49,8 @@ class NødbremsMottakTest {
         testRapid.sendTestMessage(nødbremsMelding)
 
         hendelseSlot.captured.ident shouldBe ident
-        hendelseSlot.captured.dato.toLocalDate() shouldBe dato
-        hendelseSlot.captured.startDato.toLocalDate() shouldBe dato
+        hendelseSlot.captured.motattTidspunkt.toLocalDate() shouldBe dato
+        hendelseSlot.captured.startTidspunkt.toLocalDate() shouldBe dato
 
         verify(exactly = 1) { personMediator.behandle(any<NødbremsHendelse>()) }
         verify(exactly = 1) {

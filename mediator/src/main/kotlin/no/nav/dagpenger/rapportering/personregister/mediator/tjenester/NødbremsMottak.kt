@@ -64,8 +64,8 @@ class NødbremsMottak(
                 NødbremsHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = LocalDateTime.now(),
-                    startDato = LocalDateTime.now(),
+                    motattTidspunkt = LocalDateTime.now(),
+                    startTidspunkt = LocalDateTime.now(),
                     referanseId = UUIDv7.newUuid().toString(),
                 ),
             )

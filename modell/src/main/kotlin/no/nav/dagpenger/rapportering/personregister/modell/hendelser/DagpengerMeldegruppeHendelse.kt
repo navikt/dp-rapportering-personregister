@@ -15,10 +15,10 @@ private val logger = KotlinLogging.logger {}
 data class DagpengerMeldegruppeHendelse(
     override val korrelasjonsId: UUID,
     override val ident: String,
-    override val dato: LocalDateTime = now(),
+    override val motattTidspunkt: LocalDateTime = now(),
     override val referanseId: String,
-    override val startDato: LocalDateTime,
-    override val sluttDato: LocalDateTime?,
+    override val startTidspunkt: LocalDateTime,
+    override val sluttTidspunkt: LocalDateTime?,
     val meldegruppeKode: String,
     val harMeldtSeg: Boolean,
     override val kilde: Kildesystem = Kildesystem.Arena,

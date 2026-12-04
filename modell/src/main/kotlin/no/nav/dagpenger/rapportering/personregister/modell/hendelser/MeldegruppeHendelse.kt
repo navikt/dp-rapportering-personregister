@@ -8,8 +8,8 @@ interface MeldegruppeHendelse : Hendelse
 fun MeldegruppeHendelse.gjelderTilbakeITid(person: Person) =
     person.hendelser
         .filterIsInstance<MeldegruppeHendelse>()
-        .maxByOrNull { it.startDato }
+        .maxByOrNull { it.startTidspunkt }
         ?.let { sisteMeldegruppeHendelse ->
-            this.startDato.isBefore(sisteMeldegruppeHendelse.startDato) &&
-                this.sluttDato?.erIFortid() == true
+            this.startTidspunkt.isBefore(sisteMeldegruppeHendelse.startTidspunkt) &&
+                this.sluttTidspunkt?.erIFortid() == true
         } ?: false

@@ -10,12 +10,12 @@ import java.util.UUID
 data class PersonIkkeDagpengerSynkroniseringHendelse(
     override val korrelasjonsId: UUID,
     override val ident: String,
-    override val dato: LocalDateTime = now(),
+    override val motattTidspunkt: LocalDateTime = now(),
     override val referanseId: String,
-    override val startDato: LocalDateTime,
+    override val startTidspunkt: LocalDateTime,
     val dagpengerbruker: Boolean = true,
 ) : Hendelse {
-    override val sluttDato = null
+    override val sluttTidspunkt = null
     override val kilde: Kildesystem = Dagpenger
 
     override fun behandle(person: Person) {

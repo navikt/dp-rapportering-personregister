@@ -22,10 +22,10 @@ private val sikkerLogg = KotlinLogging.logger("tjenestekall")
 data class VedtakHendelse(
     override val korrelasjonsId: UUID,
     override val ident: String,
-    override val dato: LocalDateTime = now(),
-    override val startDato: LocalDateTime,
+    override val motattTidspunkt: LocalDateTime = now(),
+    override val startTidspunkt: LocalDateTime,
     override val referanseId: String,
-    override val sluttDato: LocalDateTime? = null,
+    override val sluttTidspunkt: LocalDateTime? = null,
     val utfall: Boolean,
     val behandlingskjedeId: String?,
 ) : Hendelse {
@@ -38,19 +38,19 @@ data class VedtakHendelse(
         fun medFremtidigStart(
             korrelasjonsId: UUID,
             ident: String,
-            dato: LocalDateTime = now(),
-            startDato: LocalDateTime,
+            tidspunkt: LocalDateTime = now(),
+            startTidspunkt: LocalDateTime,
             referanseId: String,
-            sluttDato: LocalDateTime? = null,
+            sluttTidspunkt: LocalDateTime? = null,
             utfall: Boolean,
             behandlingskjedeId: String?,
         ) = VedtakHendelse(
             korrelasjonsId = korrelasjonsId,
             ident = ident,
-            dato = dato,
-            startDato = startDato,
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = startTidspunkt,
             referanseId = "$PREFIKS_FREMTIDIG_START-$referanseId",
-            sluttDato = sluttDato,
+            sluttTidspunkt = sluttTidspunkt,
             utfall = utfall,
             behandlingskjedeId = behandlingskjedeId,
         )
@@ -58,19 +58,19 @@ data class VedtakHendelse(
         fun medFremtidigStans(
             korrelasjonsId: UUID,
             ident: String,
-            dato: LocalDateTime = now(),
-            startDato: LocalDateTime,
+            tidspunkt: LocalDateTime = now(),
+            startTidspunkt: LocalDateTime,
             referanseId: String,
-            sluttDato: LocalDateTime,
+            sluttTidspunkt: LocalDateTime,
             utfall: Boolean,
             behandlingskjedeId: String?,
         ) = VedtakHendelse(
             korrelasjonsId = korrelasjonsId,
             ident = ident,
-            dato = dato,
-            startDato = startDato,
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = startTidspunkt,
             referanseId = "$PREFIKS_FREMTIDIG_STANS-$referanseId",
-            sluttDato = sluttDato,
+            sluttTidspunkt = sluttTidspunkt,
             utfall = utfall,
             behandlingskjedeId = behandlingskjedeId,
         )
@@ -83,32 +83,32 @@ data class VedtakHendelse(
 
         if (utfall && !erFremtidigStansHendelse()) {
             logger.info {
-                "Sender Start-melding for vedtakshendelse med referanseId=$referanseId, startDato=$startDato, sluttDato=$sluttDato, utfall=$utfall"
+                "Sender Start-melding for vedtakshendelse med referanseId=$referanseId, startTidspunkt=$startTidspunkt, sluttTidspunkt=$sluttTidspunkt, utfall=$utfall"
             }
             sikkerLogg.info {
-                "Sender Start-melding for vedtakshendelse med referanseId=$referanseId, startDato=$startDato, sluttDato=$sluttDato, utfall=$utfall, ident=$ident"
+                "Sender Start-melding for vedtakshendelse med referanseId=$referanseId, startTidspunkt=$startTidspunkt, sluttTidspunkt=$sluttTidspunkt, utfall=$utfall, ident=$ident"
             }
 
             person.setHarRettTilDp(true)
             person.sendStartMeldingTilMeldekortregister(
-                fraOgMed = startDato,
-                tilOgMed = sluttDato,
+                fraOgMed = startTidspunkt,
+                tilOgMed = sluttTidspunkt,
                 korrelasjonsId = korrelasjonsId,
             )
         }
 
-        if (!utfall || sluttDato.erDatoIFortid()) {
+        if (!utfall || sluttTidspunkt.erDatoIFortid()) {
             logger.info {
-                "Sender Stopp-melding for vedtakshendelse med referanseId=$referanseId, startDato=$startDato, sluttDato=$sluttDato, utfall=$utfall"
+                "Sender Stopp-melding for vedtakshendelse med referanseId=$referanseId, startTidspunkt=$startTidspunkt, sluttTidspunkt=$sluttTidspunkt, utfall=$utfall"
             }
             sikkerLogg.info {
-                "Sender Stopp-melding for vedtakshendelse med referanseId=$referanseId, startDato=$startDato, sluttDato=$sluttDato, utfall=$utfall, ident=$ident"
+                "Sender Stopp-melding for vedtakshendelse med referanseId=$referanseId, startTidspunkt=$startTidspunkt, sluttTidspunkt=$sluttTidspunkt, utfall=$utfall, ident=$ident"
             }
 
             person.setHarRettTilDp(false)
             person.sendStoppMeldingTilMeldekortregister(
-                fraOgMed = startDato,
-                tilOgMed = sluttDato,
+                fraOgMed = startTidspunkt,
+                tilOgMed = sluttTidspunkt,
                 harRett = utfall,
                 korrelasjonsId = korrelasjonsId,
             )

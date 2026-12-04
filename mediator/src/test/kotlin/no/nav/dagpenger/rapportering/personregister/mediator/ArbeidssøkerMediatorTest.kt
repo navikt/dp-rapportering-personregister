@@ -52,8 +52,8 @@ class ArbeidssøkerMediatorTest {
             Arbeidssøkerperiode(
                 periodeId = periodeId,
                 ident = ident,
-                startet = LocalDateTime.now(),
-                avsluttet = null,
+                startTidspunkt = LocalDateTime.now(),
+                sluttTidspunkt = null,
                 overtattBekreftelse = null,
             ),
             UUIDv7.newUuid(),
@@ -74,8 +74,8 @@ class ArbeidssøkerMediatorTest {
             Arbeidssøkerperiode(
                 periodeId = periodeId,
                 ident = ident,
-                startet = LocalDateTime.now().minusDays(1),
-                avsluttet = null,
+                startTidspunkt = LocalDateTime.now().minusDays(1),
+                sluttTidspunkt = null,
                 overtattBekreftelse = null,
             ),
             UUIDv7.newUuid(),
@@ -92,8 +92,8 @@ class ArbeidssøkerMediatorTest {
             Arbeidssøkerperiode(
                 periodeId = periodeId,
                 ident = ident,
-                startet = LocalDateTime.now().minusDays(1),
-                avsluttet = null,
+                startTidspunkt = LocalDateTime.now().minusDays(1),
+                sluttTidspunkt = null,
                 overtattBekreftelse = true,
             )
 
@@ -105,7 +105,7 @@ class ArbeidssøkerMediatorTest {
         every { personService.hentPerson(ident) } returns person
 
         arbeidssøkerMediator.behandle(
-            arbeidssøkerperiode.copy(avsluttet = LocalDateTime.now()),
+            arbeidssøkerperiode.copy(sluttTidspunkt = LocalDateTime.now()),
             UUIDv7.newUuid(),
         )
 
@@ -124,8 +124,8 @@ class ArbeidssøkerMediatorTest {
             Arbeidssøkerperiode(
                 periodeId = periodeId,
                 ident = ident,
-                startet = LocalDateTime.now().minusDays(1),
-                avsluttet = null,
+                startTidspunkt = LocalDateTime.now().minusDays(1),
+                sluttTidspunkt = null,
                 overtattBekreftelse = null,
             )
         every { personService.hentPerson(ident) } returns person
@@ -145,8 +145,8 @@ class ArbeidssøkerMediatorTest {
             Arbeidssøkerperiode(
                 periodeId = periodeId,
                 ident = ident,
-                startet = LocalDateTime.now().minusDays(1),
-                avsluttet = null,
+                startTidspunkt = LocalDateTime.now().minusDays(1),
+                sluttTidspunkt = null,
                 overtattBekreftelse = null,
             )
         every { personService.hentPerson(ident) } returns null
@@ -164,15 +164,15 @@ class ArbeidssøkerMediatorTest {
             Arbeidssøkerperiode(
                 periodeId = periodeId,
                 ident = ident,
-                startet = LocalDateTime.now().minusDays(1),
-                avsluttet = null,
+                startTidspunkt = LocalDateTime.now().minusDays(1),
+                sluttTidspunkt = null,
                 overtattBekreftelse = true,
             )
         val person =
             testPerson(ident, "DAGP", meldeplikt = true, mutableListOf(arbeidsøkerperioder))
                 .apply { statusHistorikk.put(LocalDateTime.now(), DAGPENGERBRUKER) }
         coEvery { arbeidssøkerService.hentSisteArbeidssøkerperiode("12345678901") } returns
-            arbeidsøkerperioder.copy(avsluttet = LocalDateTime.now())
+            arbeidsøkerperioder.copy(sluttTidspunkt = LocalDateTime.now())
         every { personService.hentPerson(ident) } returns person
 
         arbeidssøkerMediator.behandle(ident, UUIDv7.newUuid())
@@ -200,12 +200,12 @@ class ArbeidssøkerMediatorTest {
             Arbeidssøkerperiode(
                 periodeId = UUIDv7.newUuid(),
                 ident = ident,
-                startet = LocalDateTime.now().minusDays(1),
-                avsluttet = null,
+                startTidspunkt = LocalDateTime.now().minusDays(1),
+                sluttTidspunkt = null,
                 overtattBekreftelse = true,
             )
         coEvery { arbeidssøkerService.hentSisteArbeidssøkerperiode("12345678901") } returns
-            arbeidsøkerperioder.copy(avsluttet = LocalDateTime.now())
+            arbeidsøkerperioder.copy(sluttTidspunkt = LocalDateTime.now())
         val person = testPerson(ident = ident)
         every { personService.hentPerson(ident) } returns person
 

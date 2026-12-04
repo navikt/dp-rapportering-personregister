@@ -16,17 +16,17 @@ class AnnenMeldegruppeHendelseTest {
     @Test
     fun `Ignorer hendelsen der den gjelder tilbake i tid`() =
         testPerson {
-            behandle(dagpengerMeldegruppeHendelse(startDato = nå))
-            behandle(annenMeldegruppeHendelse(startDato = tidligere, sluttDato = nå.minusDays(1)))
+            behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = tidligere, sluttTidspunkt = nå.minusDays(1)))
 
             meldegruppe shouldBe "DAGP"
         }
 
     @Test
-    fun `Ikke ignorer hendelse der startDato gjelder tilbake i tid, men sluttDato ikke er satt`() =
+    fun `Ikke ignorer hendelse der startTidspunkt gjelder tilbake i tid, men sluttTidspunkt ikke er satt`() =
         testPerson {
-            behandle(dagpengerMeldegruppeHendelse(startDato = nå))
-            behandle(annenMeldegruppeHendelse(startDato = tidligere, sluttDato = null))
+            behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = tidligere, sluttTidspunkt = null))
 
             meldegruppe shouldBe "ARBS"
         }
@@ -34,8 +34,8 @@ class AnnenMeldegruppeHendelseTest {
     @Test
     fun `behandler hendelsen`() =
         testPerson {
-            behandle(dagpengerMeldegruppeHendelse(startDato = tidligere))
-            behandle(annenMeldegruppeHendelse(startDato = nå))
+            behandle(dagpengerMeldegruppeHendelse(startTidspunkt = tidligere))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = nå))
 
             meldegruppe shouldBe "ARBS"
         }
@@ -43,20 +43,20 @@ class AnnenMeldegruppeHendelseTest {
     @Test
     fun `behandler flere hendelser i riktig rekkefølge`() =
         testPerson {
-            behandle(dagpengerMeldegruppeHendelse(startDato = nå.minusDays(2)))
-            behandle(annenMeldegruppeHendelse(startDato = nå.minusDays(1)))
-            behandle(dagpengerMeldegruppeHendelse(startDato = nå))
-            behandle(annenMeldegruppeHendelse(startDato = nå.minusDays(1), sluttDato = nå))
-            behandle(annenMeldegruppeHendelse(startDato = nå.minusDays(1), sluttDato = nå.minusMinutes(1)))
+            behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå.minusDays(2)))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = nå.minusDays(1)))
+            behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = nå.minusDays(1), sluttTidspunkt = nå))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = nå.minusDays(1), sluttTidspunkt = nå.minusMinutes(1)))
 
             meldegruppe shouldBe "DAGP"
         }
 
     @Test
-    fun `behandler hendelse med samme startdato som eksisterende`() =
+    fun `behandler hendelse med samme startTidspunkt som eksisterende`() =
         testPerson {
-            behandle(annenMeldegruppeHendelse(startDato = nå))
-            behandle(dagpengerMeldegruppeHendelse(startDato = nå))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = nå))
+            behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
 
             meldegruppe shouldBe "DAGP"
         }
@@ -64,7 +64,7 @@ class AnnenMeldegruppeHendelseTest {
     @Test
     fun `oppdaterer status når krav ikke oppfylles`() =
         arbeidssøker {
-            behandle(annenMeldegruppeHendelse(startDato = nå))
+            behandle(annenMeldegruppeHendelse(startTidspunkt = nå))
 
             status shouldBe Status.IKKE_DAGPENGERBRUKER
         }

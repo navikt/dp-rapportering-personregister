@@ -53,7 +53,7 @@ internal fun Application.personstatusApi(
                             PersonIkkeDagpengerSynkroniseringHendelse(
                                 korrelasjonsId = UUIDv7.newUuid(),
                                 ident = ident,
-                                startDato = now(),
+                                startTidspunkt = now(),
                                 referanseId = UUIDv7.newUuid().toString(),
                             ),
                         )
@@ -62,7 +62,7 @@ internal fun Application.personstatusApi(
                             PersonSynkroniseringHendelse(
                                 korrelasjonsId = UUIDv7.newUuid(),
                                 ident = ident,
-                                startDato = now(),
+                                startTidspunkt = now(),
                                 referanseId = UUIDv7.newUuid().toString(),
                             ),
                         )

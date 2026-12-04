@@ -206,7 +206,7 @@ class PersonApiTest : ApiTestSetup() {
             ) {
                 status shouldBe OK
                 defaultObjectMapper.readValue<PersonSøknadInnsendtTidspunktResponse>(bodyAsText()).innsendtTidspunkt shouldBe
-                    søknadHendelse.startDato
+                    søknadHendelse.startTidspunkt
             }
         }
 
@@ -350,12 +350,12 @@ class PersonApiTest : ApiTestSetup() {
         setUpTestApplication {
             val personRepository = PersonRepositoryPostgres(PostgresDataSourceBuilder.dataSource, actionTimer)
 
-            val meldedato = OffsetDateTime.now()
+            val meldetidspunkt = OffsetDateTime.now()
             coEvery { arbeidssøkerConnector.hentArbeidssøkerperioder(any()) } returns
                 listOf(
                     ArbeidssøkerperiodeResponse(
                         periodeId = UUIDv7.newUuid(),
-                        startet = meldedato,
+                        startet = meldetidspunkt,
                         avsluttet = null,
                         hendelser = emptyList(),
                     ),
@@ -374,7 +374,7 @@ class PersonApiTest : ApiTestSetup() {
                 },
             ) {
                 status shouldBe OK
-                defaultObjectMapper.readTree(bodyAsText())["meldedato"].asString() shouldBe meldedato.toLocalDate().toString()
+                defaultObjectMapper.readTree(bodyAsText())["meldedato"].asString() shouldBe meldetidspunkt.toLocalDate().toString()
             }
         }
 
@@ -383,18 +383,18 @@ class PersonApiTest : ApiTestSetup() {
         setUpTestApplication {
             val personRepository = PersonRepositoryPostgres(PostgresDataSourceBuilder.dataSource, actionTimer)
 
-            val meldedato = OffsetDateTime.now()
+            val meldetidspunkt = OffsetDateTime.now()
             coEvery { arbeidssøkerConnector.hentArbeidssøkerperioder(any()) } returns
                 listOf(
                     ArbeidssøkerperiodeResponse(
                         periodeId = UUIDv7.newUuid(),
-                        startet = meldedato.minusDays(10),
+                        startet = meldetidspunkt.minusDays(10),
                         avsluttet = null,
                         hendelser =
                             listOf(
                                 HendelseResponse(
                                     type = "BEKREFTELSE_V1",
-                                    tidspunkt = meldedato,
+                                    tidspunkt = meldetidspunkt,
                                 ),
                             ),
                     ),
@@ -413,7 +413,7 @@ class PersonApiTest : ApiTestSetup() {
                 },
             ) {
                 status shouldBe OK
-                defaultObjectMapper.readTree(bodyAsText())["meldedato"].asString() shouldBe meldedato.toLocalDate().toString()
+                defaultObjectMapper.readTree(bodyAsText())["meldedato"].asString() shouldBe meldetidspunkt.toLocalDate().toString()
             }
         }
 }

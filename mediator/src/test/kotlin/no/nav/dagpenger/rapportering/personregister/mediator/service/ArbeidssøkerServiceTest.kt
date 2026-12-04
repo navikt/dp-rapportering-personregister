@@ -88,9 +88,9 @@ class ArbeidssøkerServiceTest {
         val periode = runBlocking { arbeidssøkerService.hentSisteArbeidssøkerperiode(ident) }!!
 
         periode.periodeId shouldBe response2.periodeId
-        periode.startet shouldBe response2.startet.toLocalDateTime()
-        periode.avsluttet shouldBe null
-        periode.sisteBekreftelse shouldBe null
+        periode.startTidspunkt shouldBe response2.startet.toLocalDateTime()
+        periode.sluttTidspunkt shouldBe null
+        periode.sisteBekreftelsestidspunkt shouldBe null
     }
 
     @Test
@@ -132,13 +132,13 @@ class ArbeidssøkerServiceTest {
 
         perioder.size shouldBe 2
         perioder[0].periodeId shouldBe response2.periodeId
-        perioder[0].startet shouldBe response2.startet.toLocalDateTime()
-        perioder[0].avsluttet shouldBe null
-        perioder[0].sisteBekreftelse shouldBe null
+        perioder[0].startTidspunkt shouldBe response2.startet.toLocalDateTime()
+        perioder[0].sluttTidspunkt shouldBe null
+        perioder[0].sisteBekreftelsestidspunkt shouldBe null
         perioder[1].periodeId shouldBe response1.periodeId
-        perioder[1].startet shouldBe response1.startet.toLocalDateTime()
-        perioder[1].avsluttet shouldBe response1.avsluttet!!.toLocalDateTime()
-        perioder[1].sisteBekreftelse shouldBe sisteBekreftelse.toLocalDateTime()
+        perioder[1].startTidspunkt shouldBe response1.startet.toLocalDateTime()
+        perioder[1].sluttTidspunkt shouldBe response1.avsluttet!!.toLocalDateTime()
+        perioder[1].sisteBekreftelsestidspunkt shouldBe sisteBekreftelse.toLocalDateTime()
     }
 
     @Test
@@ -359,14 +359,14 @@ class ArbeidssøkerServiceTest {
     fun `kaster exception hvis perioden ikke er avsluttet`() {
         runBlocking {
             val person = person(ansvarligSystem = AnsvarligSystem.DP)
-            val aktivPeriode = avsluttetPeriode.copy(avsluttet = null)
+            val aktivPeriode = avsluttetPeriode.copy(sluttTidspunkt = null)
             every { personRepository.hentPerson(ident) } returns person
             coEvery { arbeidssøkerConnector.hentArbeidssøkerperioder(ident) } returns
                 listOf(
                     ArbeidssøkerperiodeResponse(
                         periodeId = aktivPeriode.periodeId,
-                        startet = aktivPeriode.startet.atZone(ZoneId.of("Europe/Oslo")).toOffsetDateTime(),
-                        avsluttet = aktivPeriode.avsluttet?.atZone(ZoneId.of("Europe/Oslo"))?.toOffsetDateTime(),
+                        startet = aktivPeriode.startTidspunkt.atZone(ZoneId.of("Europe/Oslo")).toOffsetDateTime(),
+                        avsluttet = aktivPeriode.sluttTidspunkt?.atZone(ZoneId.of("Europe/Oslo"))?.toOffsetDateTime(),
                         hendelser = emptyList(),
                     ),
                 )
@@ -454,8 +454,8 @@ class ArbeidssøkerServiceTest {
         Arbeidssøkerperiode(
             periodeId = periodeId,
             ident = ident,
-            startet = startet,
-            avsluttet = avregistrertTidspunkt,
+            startTidspunkt = startet,
+            sluttTidspunkt = avregistrertTidspunkt,
             overtattBekreftelse = null,
         )
 

@@ -127,8 +127,8 @@ class SøknadMottakTest {
                 match { hendelse ->
                     hendelse.korrelasjonsId == korrelasjonsId &&
                         hendelse.ident == ident &&
-                        hendelse.startDato == dato.toLocalDateTime() &&
-                        hendelse.dato == dato.toLocalDateTime()
+                        hendelse.startTidspunkt == dato.toLocalDateTime() &&
+                        hendelse.motattTidspunkt == dato.toLocalDateTime()
                 },
             )
         }

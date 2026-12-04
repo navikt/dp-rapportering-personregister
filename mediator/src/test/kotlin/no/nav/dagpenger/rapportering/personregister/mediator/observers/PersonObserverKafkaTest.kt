@@ -97,8 +97,8 @@ class PersonObserverKafkaTest {
                     Arbeidssøkerperiode(
                         periodeId = periodeId,
                         ident = ident,
-                        startet = LocalDateTime.now(),
-                        avsluttet = null,
+                        startTidspunkt = LocalDateTime.now(),
+                        sluttTidspunkt = null,
                         overtattBekreftelse = false,
                     ),
                 ),

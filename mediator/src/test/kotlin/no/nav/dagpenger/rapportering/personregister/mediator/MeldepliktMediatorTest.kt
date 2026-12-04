@@ -193,7 +193,7 @@ class MeldepliktMediatorTest {
             hendelser.size shouldBe 2
         }
         personObserver skalHaSendtOvertakelseFor person
-        meldepliktMediator.behandle(meldepliktHendelse(sluttDato = LocalDateTime.now().minusDays(1), status = false))
+        meldepliktMediator.behandle(meldepliktHendelse(sluttTidspunkt = LocalDateTime.now().minusDays(1), status = false))
 
         with(personRepository.hentPerson(ident)!!) {
             status shouldBe DAGPENGERBRUKER
@@ -255,32 +255,32 @@ class MeldepliktMediatorTest {
 
     private fun dagpengerMeldegruppeHendelse(
         dato: LocalDateTime = nå,
-        sluttDato: LocalDateTime? = null,
+        sluttTidspunkt: LocalDateTime? = null,
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = DagpengerMeldegruppeHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
+        motattTidspunkt = dato,
         referanseId = referanseId,
-        startDato = dato,
-        sluttDato = sluttDato,
+        startTidspunkt = dato,
+        sluttTidspunkt = sluttTidspunkt,
         meldegruppeKode = "DAGP",
         harMeldtSeg = true,
     )
 
     private fun meldepliktHendelse(
         dato: LocalDateTime = nå,
-        sluttDato: LocalDateTime? = null,
+        sluttTidspunkt: LocalDateTime? = null,
         referanseId: String = "123",
         status: Boolean = true,
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = MeldepliktHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
-        startDato = dato,
-        sluttDato = sluttDato,
+        motattTidspunkt = dato,
+        startTidspunkt = dato,
+        sluttTidspunkt = sluttTidspunkt,
         statusMeldeplikt = status,
         referanseId = referanseId,
         harMeldtSeg = true,

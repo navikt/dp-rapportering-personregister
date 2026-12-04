@@ -8,10 +8,10 @@ import java.util.UUID
 data class SøknadHendelse(
     override val korrelasjonsId: UUID,
     override val ident: String,
-    override val dato: LocalDateTime = now(),
-    override val startDato: LocalDateTime,
+    override val motattTidspunkt: LocalDateTime = now(),
+    override val startTidspunkt: LocalDateTime,
     override val referanseId: String,
 ) : Hendelse {
-    override val sluttDato = null
+    override val sluttTidspunkt = null
     override val kilde: Kildesystem = Kildesystem.Søknad
 }

@@ -58,8 +58,8 @@ class IkkeMeldtSegPå21DagerMottakTest {
         )
 
         hendelseSlot.captured.ident shouldBe ident
-        hendelseSlot.captured.dato.toLocalDate() shouldBe dato
-        hendelseSlot.captured.startDato.toLocalDate() shouldBe dato
+        hendelseSlot.captured.motattTidspunkt.toLocalDate() shouldBe dato
+        hendelseSlot.captured.startTidspunkt.toLocalDate() shouldBe dato
         hendelseSlot.captured.referanseId shouldBe referanseId
         ikkeMeldtSegPå21DagerMetrikker.ikkeMeldtSegPå21DagerMottatt.count() shouldBe metrikkCount + 1
 

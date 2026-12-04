@@ -51,7 +51,7 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagService(
                                     erVedtakHendelseMedUtfallFalse(hendelse) &&
                                         erMottattEtterAtDpSakSluttetÅSkriveAvslagTilbakeTilArena(hendelse) &&
                                         erMottattFørDpMeldekortregisterBegynteÅMigrereMeldekortVedAvslag(hendelse)
-                                }.minByOrNull { hendelse -> hendelse.dato } as? VedtakHendelse
+                                }.minByOrNull { hendelse -> hendelse.motattTidspunkt } as? VedtakHendelse
 
                         requireNotNull(vedtakHendelseMedUtfallFalse) {
                             "personId $personId har ingen VedtakHendelser med utfall:false mottatt etter at DP-Sak sluttet å skrive avslag tilbake til Arena, og før dp-meldekortregister begynte å migrere meldekort ved avslag."
@@ -61,7 +61,7 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagService(
                         logger.info { "Sender Stopp-melding til Meldekortregister for personId $personId" }
                         personObserverMeldekortregister.sendStoppMeldingTilMeldekortregister(
                             person,
-                            vedtakHendelseMedUtfallFalse.startDato,
+                            vedtakHendelseMedUtfallFalse.startTidspunkt,
                             null,
                             vedtakHendelseMedUtfallFalse.utfall,
                             korrelasjonsId,
@@ -83,10 +83,10 @@ class ManuellMigreringAvMeldekortForBrukereSomBareHarAvslagService(
     private fun erVedtakHendelseMedUtfallFalse(hendelse: Hendelse): Boolean = hendelse is VedtakHendelse && !hendelse.utfall
 
     private fun erMottattFørDpMeldekortregisterBegynteÅMigrereMeldekortVedAvslag(hendelse: Hendelse): Boolean =
-        hendelse.dato.isBefore(LocalDateTime.parse("2026-10-16T14:35:00"))
+        hendelse.motattTidspunkt.isBefore(LocalDateTime.parse("2026-10-16T14:35:00"))
 
     private fun erMottattEtterAtDpSakSluttetÅSkriveAvslagTilbakeTilArena(hendelse: Hendelse): Boolean =
-        hendelse.dato.isAfter(LocalDateTime.parse("2026-08-31T09:00:00"))
+        hendelse.motattTidspunkt.isAfter(LocalDateTime.parse("2026-08-31T09:00:00"))
 
     private fun verifiserAtBrukerIkkeHarVedtakHendelseMedUtfallTrue(
         person: Person,

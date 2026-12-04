@@ -41,7 +41,7 @@ class SøknadService(
             if (person.ansvarligSystem == AnsvarligSystem.DP && person.erArbeidssøker) {
                 person.setHarRettTilDp(true)
                 person.sendStartMeldingTilMeldekortregister(
-                    fraOgMed = søknadHendelse.startDato,
+                    fraOgMed = søknadHendelse.startTidspunkt,
                     korrelasjonsId = søknadHendelse.korrelasjonsId,
                 )
             }
@@ -71,7 +71,7 @@ class SøknadService(
         søknadId: UUID,
     ): LocalDateTime =
         personService.hentPerson(ident)?.let {
-            it.hendelser.firstOrNull { hendelse -> hendelse is SøknadHendelse && hendelse.referanseId == søknadId.toString() }?.startDato
+            it.hendelser.firstOrNull { hendelse -> hendelse is SøknadHendelse && hendelse.referanseId == søknadId.toString() }?.startTidspunkt
                 ?: throw SøknadIkkeFunnetException(søknadId)
         } ?: run {
             sikkerlogg.warn { "Fant ikke person ident=${ident.take(11)}" }

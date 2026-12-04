@@ -37,7 +37,7 @@ import java.util.UUID
 class PersonRepositoryPostgresTest {
     private val personRepository = PersonRepositoryPostgres(dataSource, actionTimer)
     private val ident = "12345678901"
-    private val dato = LocalDateTime.parse("2026-04-27T15:31:18")
+    private val tidspunkt = LocalDateTime.parse("2026-04-27T15:31:18")
 
     @Test
     fun `kan lagre og hente komplett person`() =
@@ -116,8 +116,8 @@ class PersonRepositoryPostgresTest {
             val hendelse =
                 VedtakHendelse(
                     ident = ident,
-                    dato = dato,
-                    startDato = dato.minusDays(1),
+                    motattTidspunkt = tidspunkt,
+                    startTidspunkt = tidspunkt.minusDays(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     korrelasjonsId = UUIDv7.newUuid(),
                     utfall = true,
@@ -138,8 +138,8 @@ class PersonRepositoryPostgresTest {
             val hendelse =
                 VedtakHendelse(
                     ident = ident,
-                    dato = dato,
-                    startDato = dato.minusDays(1),
+                    motattTidspunkt = tidspunkt,
+                    startTidspunkt = tidspunkt.minusDays(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     korrelasjonsId = UUIDv7.newUuid(),
                     utfall = true,
@@ -189,8 +189,8 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    dato = dato,
-                    startDato = dato.plusSeconds(1),
+                    motattTidspunkt = tidspunkt,
+                    startTidspunkt = tidspunkt.plusSeconds(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = true,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -232,8 +232,8 @@ class PersonRepositoryPostgresTest {
             val hendelse =
                 VedtakHendelse(
                     ident = ident,
-                    dato = dato,
-                    startDato = dato.plusDays(1),
+                    motattTidspunkt = tidspunkt,
+                    startTidspunkt = tidspunkt.plusDays(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     korrelasjonsId = UUIDv7.newUuid(),
                     utfall = true,
@@ -257,8 +257,8 @@ class PersonRepositoryPostgresTest {
             val hendelse =
                 VedtakHendelse(
                     ident = ident,
-                    dato = dato,
-                    startDato = dato.plusDays(1),
+                    motattTidspunkt = tidspunkt,
+                    startTidspunkt = tidspunkt.plusDays(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     korrelasjonsId = UUIDv7.newUuid(),
                     utfall = true,
@@ -284,8 +284,8 @@ class PersonRepositoryPostgresTest {
             val hendelseSomSkalBeholdes =
                 VedtakHendelse(
                     ident = ident,
-                    dato = dato,
-                    startDato = dato.plusDays(1),
+                    motattTidspunkt = tidspunkt,
+                    startTidspunkt = tidspunkt.plusDays(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     korrelasjonsId = UUIDv7.newUuid(),
                     utfall = true,
@@ -310,8 +310,8 @@ class PersonRepositoryPostgresTest {
             val vedtakHendelse =
                 VedtakHendelse(
                     ident = ident,
-                    dato = dato,
-                    startDato = dato.plusDays(1),
+                    motattTidspunkt = tidspunkt,
+                    startTidspunkt = tidspunkt.plusDays(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     korrelasjonsId = UUIDv7.newUuid(),
                     utfall = true,
@@ -350,18 +350,18 @@ class PersonRepositoryPostgresTest {
         }
 
     @Test
-    fun `hentHendelserSomSkalAktiveres inkluderer vedtakHendelse for fremtidig stans med sluttDato i fortid`() =
+    fun `hentHendelserSomSkalAktiveres inkluderer vedtakHendelse for fremtidig stans med sluttTidspunkt i fortid`() =
         withMigratedDb {
             val person = Person(ident)
-            val startDatoIFortid = LocalDateTime.now().minusDays(10)
-            val sluttDatoIFortid = LocalDateTime.now().minusDays(1)
+            val startTidspunktIFortid = LocalDateTime.now().minusDays(10)
+            val sluttTidspunktIFortid = LocalDateTime.now().minusDays(1)
 
             val fremtidigStansVedtak =
                 VedtakHendelse.medFremtidigStans(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = startDatoIFortid,
-                    sluttDato = sluttDatoIFortid,
+                    startTidspunkt = startTidspunktIFortid,
+                    sluttTidspunkt = sluttTidspunktIFortid,
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -377,7 +377,7 @@ class PersonRepositoryPostgresTest {
         }
 
     @Test
-    fun `hentHendelserSomSkalAktiveres henter ikke vedtakHendelse for fremtidig stans med sluttDato i dag`() =
+    fun `hentHendelserSomSkalAktiveres henter ikke vedtakHendelse for fremtidig stans med sluttTidspunkt i dag`() =
         withMigratedDb {
             val person = Person(ident)
 
@@ -385,8 +385,8 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStans(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = LocalDate.now().atStartOfDay(),
-                    sluttDato = LocalDate.now().atStartOfDay(),
+                    startTidspunkt = LocalDate.now().atStartOfDay(),
+                    sluttTidspunkt = LocalDate.now().atStartOfDay(),
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -399,7 +399,7 @@ class PersonRepositoryPostgresTest {
         }
 
     @Test
-    fun `hentHendelserSomSkalAktiveres henter ikke vedtakHendelse for fremtidig stans med sluttDato i fremtid`() =
+    fun `hentHendelserSomSkalAktiveres henter ikke vedtakHendelse for fremtidig stans med sluttTidspunkt i fremtid`() =
         withMigratedDb {
             val person = Person(ident)
 
@@ -407,8 +407,8 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStans(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = LocalDate.now().atStartOfDay(),
-                    sluttDato = LocalDateTime.now().plusDays(10),
+                    startTidspunkt = LocalDate.now().atStartOfDay(),
+                    sluttTidspunkt = LocalDateTime.now().plusDays(10),
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -421,7 +421,7 @@ class PersonRepositoryPostgresTest {
         }
 
     @Test
-    fun `hentHendelserSomSkalAktiveres henter ikke vedtakHendelse for fremtidig stans når bare startDato er i fortid`() =
+    fun `hentHendelserSomSkalAktiveres henter ikke vedtakHendelse for fremtidig stans når bare startTidspunkt er i fortid`() =
         withMigratedDb {
             val person = Person(ident)
 
@@ -429,8 +429,8 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStans(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = LocalDateTime.now().minusDays(1),
-                    sluttDato = LocalDateTime.now().plusDays(10),
+                    startTidspunkt = LocalDateTime.now().minusDays(1),
+                    sluttTidspunkt = LocalDateTime.now().plusDays(10),
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -443,7 +443,7 @@ class PersonRepositoryPostgresTest {
         }
 
     @Test
-    fun `hentHendelserSomSkalAktiveres henter vedtakHendelser når startDato er i fortid og vedtak ikke gjelder fremtidig stans`() =
+    fun `hentHendelserSomSkalAktiveres henter vedtakHendelser når startTidspunkt er i fortid og vedtak ikke gjelder fremtidig stans`() =
         withMigratedDb {
             val person = Person(ident)
 
@@ -451,8 +451,8 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStart(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = LocalDate.now().atStartOfDay(),
-                    sluttDato = LocalDateTime.now().plusDays(10),
+                    startTidspunkt = LocalDate.now().atStartOfDay(),
+                    sluttTidspunkt = LocalDateTime.now().plusDays(10),
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -465,7 +465,7 @@ class PersonRepositoryPostgresTest {
         }
 
     @Test
-    fun `hentHendelserSomSkalAktiveres sorterer på sluttdato for vedtakhendelse med fremtidig stans`() =
+    fun `hentHendelserSomSkalAktiveres sorterer på sluttTidspunkt for vedtakhendelse med fremtidig stans`() =
         withMigratedDb {
             val person = Person(ident)
             val førsteDato = LocalDate.now().minusDays(3).atStartOfDay()
@@ -476,7 +476,7 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStart(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = førsteDato,
+                    startTidspunkt = førsteDato,
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = true,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -486,8 +486,8 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStans(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = førsteDato.minusDays(10),
-                    sluttDato = andreDato,
+                    startTidspunkt = førsteDato.minusDays(10),
+                    sluttTidspunkt = andreDato,
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -497,7 +497,7 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStart(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = tredjeDato,
+                    startTidspunkt = tredjeDato,
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = true,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -526,31 +526,31 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStans(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = fellesEffektivDato.minusDays(10),
-                    sluttDato = fellesEffektivDato,
+                    startTidspunkt = fellesEffektivDato.minusDays(10),
+                    sluttTidspunkt = fellesEffektivDato,
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
                 )
 
-            val vedtakMedStartdato =
+            val vedtakMedStartTidspunkt =
                 VedtakHendelse.medFremtidigStart(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = fellesEffektivDato,
+                    startTidspunkt = fellesEffektivDato,
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = true,
                     behandlingskjedeId = "behandlingskjedeId",
                 )
 
             personRepository.lagrePerson(person)
-            personRepository.lagreFremtidigHendelse(vedtakMedStartdato)
+            personRepository.lagreFremtidigHendelse(vedtakMedStartTidspunkt)
             personRepository.lagreFremtidigHendelse(fremtidigStansVedtak)
 
             with(personRepository.hentHendelserSomSkalAktiveres().map { it.referanseId }) {
                 size shouldBe 2
                 first() shouldBe fremtidigStansVedtak.referanseId
-                last() shouldBe vedtakMedStartdato.referanseId
+                last() shouldBe vedtakMedStartTidspunkt.referanseId
             }
         }
 
@@ -565,8 +565,8 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStans(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident,
-                    startDato = LocalDateTime.now().minusDays(10),
-                    sluttDato = LocalDateTime.now().minusDays(1),
+                    startTidspunkt = LocalDateTime.now().minusDays(10),
+                    sluttTidspunkt = LocalDateTime.now().minusDays(1),
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = false,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -576,7 +576,7 @@ class PersonRepositoryPostgresTest {
                 VedtakHendelse.medFremtidigStart(
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident2,
-                    startDato = LocalDateTime.now().minusDays(10),
+                    startTidspunkt = LocalDateTime.now().minusDays(10),
                     referanseId = UUIDv7.newUuid().toString(),
                     utfall = true,
                     behandlingskjedeId = "behandlingskjedeId",
@@ -633,9 +633,9 @@ class PersonRepositoryPostgresTest {
                 """,
                             hendelse.korrelasjonsId,
                             personId,
-                            hendelse.dato,
-                            dato.plusSeconds(1),
-                            dato.plusSeconds(2),
+                            hendelse.motattTidspunkt,
+                            tidspunkt.plusSeconds(1),
+                            tidspunkt.plusSeconds(2),
                             hendelse.kilde.name,
                             hendelse.referanseId,
                             hendelse::class.simpleName,
@@ -697,13 +697,13 @@ class PersonRepositoryPostgresTest {
                 )
             personRepository.lagrePerson(person)
 
-            val nyPeriode = person.arbeidssøkerperioder.gjeldende!!.copy(avsluttet = dato.plusSeconds(1))
+            val nyPeriode = person.arbeidssøkerperioder.gjeldende!!.copy(sluttTidspunkt = tidspunkt.plusSeconds(1))
             person.arbeidssøkerperioder.add(nyPeriode)
             personRepository.oppdaterPerson(person)
 
             personRepository.hentPerson(ident)?.apply {
                 arbeidssøkerperioder shouldHaveSize 1
-                arbeidssøkerperioder.first().avsluttet shouldNotBe null
+                arbeidssøkerperioder.first().sluttTidspunkt shouldNotBe null
             }
         }
 
@@ -743,7 +743,7 @@ class PersonRepositoryPostgresTest {
 
             originalTimestamp shouldBe oppdatertTimestamp
 
-            person.arbeidssøkerperioder.add(person.arbeidssøkerperioder.gjeldende!!.copy(avsluttet = dato.plusSeconds(1)))
+            person.arbeidssøkerperioder.add(person.arbeidssøkerperioder.gjeldende!!.copy(sluttTidspunkt = tidspunkt.plusSeconds(1)))
             personRepository.oppdaterPerson(person.copy(versjon = person.versjon + 1))
 
             val avsluttetTimestamp =
@@ -806,7 +806,7 @@ class PersonRepositoryPostgresTest {
             val (årsakTilUtmelding, datoForUtmelding) = personRepository.hentUtmeldinginfo(periodeId, person.ident)!!
 
             årsakTilUtmelding shouldBe ÅrsakTilUtmelding.UTMELDT_PÅ_MELDEKORT
-            datoForUtmelding shouldBe dato.toLocalDate().plusDays(10)
+            datoForUtmelding shouldBe tidspunkt.toLocalDate().plusDays(10)
         }
 
     @Test
@@ -933,8 +933,8 @@ class PersonRepositoryPostgresTest {
             rehydrertPerson.hendelser.first().also {
                 (it is VedtakHendelse) shouldBe true
                 val vedtakHendelse = it as VedtakHendelse
-                vedtakHendelse.startDato shouldBe LocalDateTime.MIN
-                vedtakHendelse.sluttDato shouldBe LocalDateTime.MAX
+                vedtakHendelse.startTidspunkt shouldBe LocalDateTime.MIN
+                vedtakHendelse.sluttTidspunkt shouldBe LocalDateTime.MAX
             }
         }
     }
@@ -964,7 +964,7 @@ class PersonRepositoryPostgresTest {
         status: Status = IKKE_DAGPENGERBRUKER,
     ) = Person(
         ident = ident,
-        statusHistorikk = statusHistorikk(mapOf(dato to status)),
+        statusHistorikk = statusHistorikk(mapOf(tidspunkt to status)),
         arbeidssøkerperioder = arbeidssøkerperiode,
     ).apply { this.hendelser.addAll(hendelser) }
 
@@ -976,10 +976,10 @@ class PersonRepositoryPostgresTest {
     ) = VedtakHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
-        startDato = fraOgMed.atStartOfDay(),
+        motattTidspunkt = tidspunkt,
+        startTidspunkt = fraOgMed.atStartOfDay(),
         referanseId = UUIDv7.newUuid().toString(),
-        sluttDato = tilOgMed?.atStartOfDay(),
+        sluttTidspunkt = tilOgMed?.atStartOfDay(),
         utfall = harRett,
         behandlingskjedeId = UUIDv7.newUuid().toString(),
     )
@@ -989,16 +989,16 @@ class PersonRepositoryPostgresTest {
             korrelasjonsId = UUIDv7.newUuid(),
             ident = "12345678901",
             referanseId = UUIDv7.newUuid().toString(),
-            dato = dato,
-            startDato = dato.plusSeconds(1),
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = tidspunkt.plusSeconds(1),
         )
 
     private fun opprettArbeidssøkerperiode(avsluttet: Boolean? = false) =
         Arbeidssøkerperiode(
             ident = "12345678901",
             periodeId = UUIDv7.newUuid(),
-            startet = dato.plusSeconds(1),
-            avsluttet = if (avsluttet == true) dato.plusDays(10) else null,
+            startTidspunkt = tidspunkt.plusSeconds(1),
+            sluttTidspunkt = if (avsluttet == true) tidspunkt.plusDays(10) else null,
             overtattBekreftelse = false,
         )
 
@@ -1017,9 +1017,9 @@ class PersonRepositoryPostgresTest {
             korrelasjonsId = korrelasjonsId,
             ident = "12345678901",
             referanseId = referanseId,
-            dato = dato,
-            startDato = dato.plusSeconds(1),
-            sluttDato = null,
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = tidspunkt.plusSeconds(1),
+            sluttTidspunkt = null,
             meldegruppeKode = meldegruppeKode,
             harMeldtSeg = harMeldtSeg,
         )
@@ -1028,9 +1028,9 @@ class PersonRepositoryPostgresTest {
             korrelasjonsId = korrelasjonsId,
             ident = "12345678901",
             referanseId = referanseId,
-            dato = dato,
-            startDato = dato.plusSeconds(1),
-            sluttDato = null,
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = tidspunkt.plusSeconds(1),
+            sluttTidspunkt = null,
             meldegruppeKode = meldegruppeKode,
             harMeldtSeg = harMeldtSeg,
         )
@@ -1045,9 +1045,9 @@ class PersonRepositoryPostgresTest {
         korrelasjonsId = korrelasjonsId,
         ident = ident,
         referanseId = referanseId,
-        dato = dato,
-        startDato = dato.plusSeconds(1),
-        sluttDato = null,
+        motattTidspunkt = tidspunkt,
+        startTidspunkt = tidspunkt.plusSeconds(1),
+        sluttTidspunkt = null,
         statusMeldeplikt = true,
         harMeldtSeg = harMeldtSeg,
     )

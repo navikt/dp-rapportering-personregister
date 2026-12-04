@@ -58,8 +58,10 @@ class ArbeidssøkerMottakTest {
                             with(this["arbeidssøkerperiode"]) {
                                 this["ident"].asString() == periode.identitetsnummer &&
                                     this["periodeId"].asString() == periode.id.toString() &&
-                                    this["startet"].asLocalDateTime() == LocalDateTime.ofInstant(periode.startet.tidspunkt, ZONE_ID) &&
-                                    this["avsluttet"].asLocalDateTime() == LocalDateTime.ofInstant(periode.avsluttet?.tidspunkt, ZONE_ID) &&
+                                    this["startTidspunkt"].asLocalDateTime() ==
+                                    LocalDateTime.ofInstant(periode.startet.tidspunkt, ZONE_ID) &&
+                                    this["sluttTidspunkt"].asLocalDateTime() ==
+                                    LocalDateTime.ofInstant(periode.avsluttet?.tidspunkt, ZONE_ID) &&
                                     this["overtattBekreftelse"].isNull
                             }
                     }
@@ -90,8 +92,10 @@ class ArbeidssøkerMottakTest {
                             with(this["arbeidssøkerperiode"]) {
                                 this["ident"].asString() == periode.identitetsnummer &&
                                     this["periodeId"].asString() == periode.id.toString() &&
-                                    this["startet"].asLocalDateTime() == LocalDateTime.ofInstant(periode.startet.tidspunkt, ZONE_ID) &&
-                                    this["avsluttet"].asLocalDateTime() == LocalDateTime.ofInstant(periode.avsluttet?.tidspunkt, ZONE_ID) &&
+                                    this["startTidspunkt"].asLocalDateTime() ==
+                                    LocalDateTime.ofInstant(periode.startet.tidspunkt, ZONE_ID) &&
+                                    this["sluttTidspunkt"].asLocalDateTime() ==
+                                    LocalDateTime.ofInstant(periode.avsluttet?.tidspunkt, ZONE_ID) &&
                                     this["overtattBekreftelse"].isNull
                             }
                     }
@@ -118,8 +122,10 @@ class ArbeidssøkerMottakTest {
                             with(this["arbeidssøkerperiode"]) {
                                 this["ident"].asString() == periode.identitetsnummer &&
                                     this["periodeId"].asString() == periode.id.toString() &&
-                                    this["startet"].asLocalDateTime() == LocalDateTime.ofInstant(periode.startet.tidspunkt, ZONE_ID) &&
-                                    this["avsluttet"].asLocalDateTime() == LocalDateTime.ofInstant(periode.avsluttet?.tidspunkt, ZONE_ID) &&
+                                    this["startTidspunkt"].asLocalDateTime() ==
+                                    LocalDateTime.ofInstant(periode.startet.tidspunkt, ZONE_ID) &&
+                                    this["sluttTidspunkt"].asLocalDateTime() ==
+                                    LocalDateTime.ofInstant(periode.avsluttet?.tidspunkt, ZONE_ID) &&
                                     this["overtattBekreftelse"].isNull
                             }
                     }

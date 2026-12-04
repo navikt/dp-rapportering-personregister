@@ -81,8 +81,8 @@ class ArbeidssøkerMottak(
         Arbeidssøkerperiode(
             ident = identitetsnummer,
             periodeId = id,
-            startet = LocalDateTime.ofInstant(startet.tidspunkt, ZONE_ID),
-            avsluttet = avsluttet?.let { LocalDateTime.ofInstant(it.tidspunkt, ZONE_ID) },
+            startTidspunkt = LocalDateTime.ofInstant(startet.tidspunkt, ZONE_ID),
+            sluttTidspunkt = avsluttet?.let { LocalDateTime.ofInstant(it.tidspunkt, ZONE_ID) },
             overtattBekreftelse = null,
         )
 }

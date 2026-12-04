@@ -280,9 +280,9 @@ class PersonRepositoryPostgres(
                 """,
                                 hendelse.korrelasjonsId,
                                 hendelse.ident,
-                                hendelse.dato,
-                                hendelse.startDato,
-                                hendelse.sluttDato,
+                                hendelse.motattTidspunkt,
+                                hendelse.startTidspunkt,
+                                hendelse.sluttTidspunkt,
                                 hendelse.kilde.name,
                                 hendelse.referanseId,
                                 hendelse::class.simpleName,
@@ -701,9 +701,9 @@ class PersonRepositoryPostgres(
                 """,
                 hendelse.korrelasjonsId,
                 personId,
-                hendelse.dato,
-                hendelse.startDato.tilPostgresqlTimestamp(),
-                hendelse.sluttDato?.tilPostgresqlTimestamp(),
+                hendelse.motattTidspunkt,
+                hendelse.startTidspunkt.tilPostgresqlTimestamp(),
+                hendelse.sluttTidspunkt?.tilPostgresqlTimestamp(),
                 hendelse.kilde.name,
                 hendelse.referanseId,
                 hendelse::class.simpleName,
@@ -801,9 +801,9 @@ class PersonRepositoryPostgres(
     ): Hendelse {
         val korrelasjonsId = UUIDv7.fromString(row.string("korrelasjons_id"))
         val type = row.string("type")
-        val dato = row.localDateTime("dato")
-        val startDato = row.fraPostgresqlTimestamp("start_dato")
-        val sluttDato = row.fraPostgresqlTimestamp("slutt_dato")
+        val motattTidspunkt = row.localDateTime("dato")
+        val startTidspunkt = row.fraPostgresqlTimestamp("start_dato")
+        val sluttTidspunkt = row.fraPostgresqlTimestamp("slutt_dato")
         val referanseId = row.string("referanse_id")
         val extra = row.stringOrNull("extra")
         val kilde = row.string("kilde")
@@ -813,8 +813,8 @@ class PersonRepositoryPostgres(
                 SøknadHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
-                    startDato = startDato ?: dato,
+                    motattTidspunkt = motattTidspunkt,
+                    startTidspunkt = startTidspunkt ?: motattTidspunkt,
                     referanseId = referanseId,
                 )
             }
@@ -824,13 +824,13 @@ class PersonRepositoryPostgres(
                 DagpengerMeldegruppeHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
+                    motattTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
-                    startDato =
-                        startDato ?: throw IllegalStateException(
-                            "DagpengerMeldegruppeHendelse med referanseId $referanseId mangler startDato",
+                    startTidspunkt =
+                        startTidspunkt ?: throw IllegalStateException(
+                            "DagpengerMeldegruppeHendelse med referanseId $referanseId mangler startTidspunkt",
                         ),
-                    sluttDato = sluttDato,
+                    sluttTidspunkt = sluttTidspunkt,
                     meldegruppeKode = meldegruppeExtra.meldegruppeKode,
                     harMeldtSeg = meldegruppeExtra.harMeldtSeg ?: true,
                     kilde = Kildesystem.valueOf(kilde),
@@ -842,13 +842,13 @@ class PersonRepositoryPostgres(
                 AnnenMeldegruppeHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
+                    motattTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
-                    startDato =
-                        startDato ?: throw IllegalStateException(
-                            "AnnenMeldegruppeHendelse med referanseId $referanseId mangler startDato",
+                    startTidspunkt =
+                        startTidspunkt ?: throw IllegalStateException(
+                            "AnnenMeldegruppeHendelse med referanseId $referanseId mangler startTidspunkt",
                         ),
-                    sluttDato = sluttDato,
+                    sluttTidspunkt = sluttTidspunkt,
                     meldegruppeKode = meldegruppeExtra.meldegruppeKode,
                     harMeldtSeg = meldegruppeExtra.harMeldtSeg ?: true,
                 )
@@ -859,13 +859,13 @@ class PersonRepositoryPostgres(
                 MeldepliktHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
+                    motattTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
-                    startDato =
-                        startDato ?: throw IllegalStateException(
-                            "MeldepliktHendelse med referanseId $referanseId mangler startDato",
+                    startTidspunkt =
+                        startTidspunkt ?: throw IllegalStateException(
+                            "MeldepliktHendelse med referanseId $referanseId mangler startTidspunkt",
                         ),
-                    sluttDato = sluttDato,
+                    sluttTidspunkt = sluttTidspunkt,
                     statusMeldeplikt = meldepliktExtra.statusMeldeplikt,
                     kilde = Kildesystem.valueOf(kilde),
                     harMeldtSeg = meldepliktExtra.harMeldtSeg ?: true,
@@ -876,8 +876,8 @@ class PersonRepositoryPostgres(
                 IkkeMeldtSegPå21DagerHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
-                    startDato = dato,
+                    motattTidspunkt = motattTidspunkt,
+                    startTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
                 )
             }
@@ -887,10 +887,10 @@ class PersonRepositoryPostgres(
                     korrelasjonsId = korrelasjonsId,
                     periodeId = UUIDv7.fromString(referanseId),
                     ident = ident,
-                    dato = dato,
-                    startDato =
-                        startDato ?: throw IllegalStateException(
-                            "StartetArbeidssøkerperiodeHendelse med referanseId $referanseId mangler startDato",
+                    motattTidspunkt = motattTidspunkt,
+                    startTidspunkt =
+                        startTidspunkt ?: throw IllegalStateException(
+                            "StartetArbeidssøkerperiodeHendelse med referanseId $referanseId mangler startTidspunkt",
                         ),
                 )
             }
@@ -900,14 +900,14 @@ class PersonRepositoryPostgres(
                     korrelasjonsId = korrelasjonsId,
                     periodeId = UUIDv7.fromString(referanseId),
                     ident = ident,
-                    dato = dato,
-                    startDato =
-                        startDato ?: throw IllegalStateException(
-                            "AvsluttetArbeidssøkerperiodeHendelse med referanseId $referanseId mangler startDato",
+                    motattTidspunkt = motattTidspunkt,
+                    startTidspunkt =
+                        startTidspunkt ?: throw IllegalStateException(
+                            "AvsluttetArbeidssøkerperiodeHendelse med referanseId $referanseId mangler startTidspunkt",
                         ),
-                    sluttDato =
-                        sluttDato ?: throw IllegalStateException(
-                            "AvsluttetArbeidssøkerperiodeHendelse med referanseId $referanseId mangler sluttDato",
+                    sluttTidspunkt =
+                        sluttTidspunkt ?: throw IllegalStateException(
+                            "AvsluttetArbeidssøkerperiodeHendelse med referanseId $referanseId mangler sluttTidspunkt",
                         ),
                 )
             }
@@ -916,9 +916,9 @@ class PersonRepositoryPostgres(
                 PersonSynkroniseringHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
+                    motattTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
-                    startDato = dato,
+                    startTidspunkt = motattTidspunkt,
                 )
             }
 
@@ -926,9 +926,9 @@ class PersonRepositoryPostgres(
                 PersonIkkeDagpengerSynkroniseringHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
+                    motattTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
-                    startDato = dato,
+                    startTidspunkt = motattTidspunkt,
                 )
             }
 
@@ -938,9 +938,9 @@ class PersonRepositoryPostgres(
                 VedtakHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
-                    startDato = startDato ?: dato,
-                    sluttDato = sluttDato,
+                    motattTidspunkt = motattTidspunkt,
+                    startTidspunkt = startTidspunkt ?: motattTidspunkt,
+                    sluttTidspunkt = sluttTidspunkt,
                     referanseId = referanseId,
                     utfall = vedtakExtra.utfall,
                     behandlingskjedeId = vedtakExtra.behandlingskjedeId,
@@ -953,7 +953,7 @@ class PersonRepositoryPostgres(
                 VedtakFattetUtenforArenaHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
+                    motattTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
                     behandlingId = vedtakExtra.behandlingId,
                     søknadId = vedtakExtra.søknadId,
@@ -965,9 +965,9 @@ class PersonRepositoryPostgres(
                 NødbremsHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = dato,
+                    motattTidspunkt = motattTidspunkt,
                     referanseId = referanseId,
-                    startDato = dato,
+                    startTidspunkt = motattTidspunkt,
                 )
             }
 
@@ -1001,8 +1001,8 @@ class PersonRepositoryPostgres(
         Arbeidssøkerperiode(
             periodeId = row.uuid("periode_id"),
             ident = ident,
-            startet = row.localDateTime("startet"),
-            avsluttet = row.localDateTimeOrNull("avsluttet"),
+            startTidspunkt = row.localDateTime("startet"),
+            sluttTidspunkt = row.localDateTimeOrNull("avsluttet"),
             overtattBekreftelse = row.stringOrNull("overtatt_bekreftelse").toBooleanOrNull(),
             årsakTilUtmelding =
                 row
@@ -1020,9 +1020,9 @@ class PersonRepositoryPostgres(
                     "SELECT * FROM status_historikk WHERE person_id = :person_id",
                     mapOf("person_id" to personId),
                 ).map { row ->
-                    val dato = row.localDateTime("dato")
+                    val tidspunkt = row.localDateTime("dato")
                     val status = Status.valueOf(row.string("status"))
-                    put(dato, status)
+                    put(tidspunkt, status)
                 }.asList,
             )
         }
@@ -1057,8 +1057,8 @@ class PersonRepositoryPostgres(
                 mapOf(
                     "periode_id" to arbeidssøkerperiode.periodeId,
                     "person_id" to personId,
-                    "startet" to arbeidssøkerperiode.startet,
-                    "avsluttet" to arbeidssøkerperiode.avsluttet,
+                    "startet" to arbeidssøkerperiode.startTidspunkt,
+                    "avsluttet" to arbeidssøkerperiode.sluttTidspunkt,
                     "overtatt_bekreftelse" to arbeidssøkerperiode.overtattBekreftelse,
                     "sist_endret" to LocalDateTime.now(),
                     "aarsak_til_utmelding" to arbeidssøkerperiode.årsakTilUtmelding?.dbValue,

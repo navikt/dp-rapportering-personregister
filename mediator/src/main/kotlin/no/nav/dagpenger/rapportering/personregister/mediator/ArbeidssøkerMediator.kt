@@ -31,13 +31,17 @@ class ArbeidssøkerMediator(
         arbeidssøkerperiode: Arbeidssøkerperiode,
         korrelasjonsId: UUID,
     ) = actionTimer.timedAction("behandle_arbeidssokerperiode") {
-        if (arbeidssøkerperiode.avsluttet == null) {
+        if (arbeidssøkerperiode.sluttTidspunkt == null) {
+            val arbeidssøkerperioder =
+                runBlocking { arbeidssøkerService.hentArbeidssøkerperioder(arbeidssøkerperiode.ident) }
+
             behandle(
                 StartetArbeidssøkerperiodeHendelse(
                     korrelasjonsId = korrelasjonsId,
                     periodeId = arbeidssøkerperiode.periodeId,
                     ident = arbeidssøkerperiode.ident,
-                    startDato = arbeidssøkerperiode.startet,
+                    startTidspunkt = arbeidssøkerperiode.startTidspunkt,
+                    arbeidssøkerperioder = arbeidssøkerperioder,
                 ),
             )
         } else {
@@ -46,8 +50,8 @@ class ArbeidssøkerMediator(
                     korrelasjonsId = korrelasjonsId,
                     periodeId = arbeidssøkerperiode.periodeId,
                     ident = arbeidssøkerperiode.ident,
-                    startDato = arbeidssøkerperiode.startet,
-                    sluttDato = arbeidssøkerperiode.avsluttet!!,
+                    startTidspunkt = arbeidssøkerperiode.startTidspunkt,
+                    sluttTidspunkt = arbeidssøkerperiode.sluttTidspunkt!!,
                 ),
             )
         }

@@ -104,13 +104,13 @@ class MeldestatusMediator(
                         korrelasjonsId = korrelasjonsId,
                         ident = person.ident,
                         referanseId = "MSMP$meldestatusId-$index",
-                        startDato = it.meldepliktperiode?.fom ?: now(),
-                        sluttDato = it.meldepliktperiode?.tom,
+                        startTidspunkt = it.meldepliktperiode?.fom ?: now(),
+                        sluttTidspunkt = it.meldepliktperiode?.tom,
                         statusMeldeplikt = it.meldeplikt,
                         harMeldtSeg = meldestatus.harMeldtSeg,
                     )
 
-                if (meldepliktHendelse.startDato.erIFremtid()) {
+                if (meldepliktHendelse.startTidspunkt.erIFremtid()) {
                     meldepliktendringMetrikker.fremtidigMeldepliktendringMottatt.increment()
                     fremtidigHendelseMediator.behandle(meldepliktHendelse)
                 } else {
@@ -131,13 +131,13 @@ class MeldestatusMediator(
                             korrelasjonsId = korrelasjonsId,
                             ident = person.ident,
                             referanseId = "MSMG$meldestatusId-$index",
-                            startDato = it.meldegruppeperiode?.fom ?: now(),
-                            sluttDato = it.meldegruppeperiode?.tom,
+                            startTidspunkt = it.meldegruppeperiode?.fom ?: now(),
+                            sluttTidspunkt = it.meldegruppeperiode?.tom,
                             meldegruppeKode = it.meldegruppe,
                             harMeldtSeg = meldestatus.harMeldtSeg,
                         )
 
-                    if (dagpengerMeldegruppeHendelse.startDato.erIFremtid()) {
+                    if (dagpengerMeldegruppeHendelse.startTidspunkt.erIFremtid()) {
                         meldegruppeendringMetrikker.fremtidigMeldegruppeMottatt.increment()
                         fremtidigHendelseMediator.behandle(dagpengerMeldegruppeHendelse)
                     } else {
@@ -150,13 +150,13 @@ class MeldestatusMediator(
                             korrelasjonsId = korrelasjonsId,
                             ident = person.ident,
                             referanseId = "MSMG$meldestatusId-$index",
-                            startDato = it.meldegruppeperiode?.fom ?: now(),
-                            sluttDato = it.meldegruppeperiode?.tom,
+                            startTidspunkt = it.meldegruppeperiode?.fom ?: now(),
+                            sluttTidspunkt = it.meldegruppeperiode?.tom,
                             meldegruppeKode = it.meldegruppe,
                             harMeldtSeg = meldestatus.harMeldtSeg,
                         )
 
-                    if (annenMeldegruppeHendelse.startDato.erIFremtid()) {
+                    if (annenMeldegruppeHendelse.startTidspunkt.erIFremtid()) {
                         meldegruppeendringMetrikker.fremtidigMeldegruppeMottatt.increment()
                         fremtidigHendelseMediator.behandle(annenMeldegruppeHendelse)
                     } else {

@@ -21,7 +21,7 @@ class NødbremsHendelseTest {
                 NødbremsHendelse(
                     korrelasjonsId = UUID.randomUUID(),
                     ident = ident,
-                    startDato = LocalDateTime.now(),
+                    startTidspunkt = LocalDateTime.now(),
                     referanseId = "nødbrems-1",
                 ),
             )
@@ -40,7 +40,7 @@ class NødbremsHendelseTest {
                 NødbremsHendelse(
                     korrelasjonsId = UUID.randomUUID(),
                     ident = ident,
-                    startDato = LocalDateTime.now(),
+                    startTidspunkt = LocalDateTime.now(),
                     referanseId = "nødbrems-2",
                 ),
             )

@@ -85,10 +85,10 @@ internal fun Application.personApi(
                                         ArbeidssokerperiodeResponse(
                                             periodeId = periode.periodeId.toString(),
                                             ident = periode.ident,
-                                            startDato = periode.startet.atOffset(ZoneOffset.UTC),
-                                            sluttDato = periode.avsluttet?.atOffset(ZoneOffset.UTC),
+                                            startDato = periode.startTidspunkt.atOffset(ZoneOffset.UTC),
+                                            sluttDato = periode.sluttTidspunkt?.atOffset(ZoneOffset.UTC),
                                             status =
-                                                if (periode.avsluttet ==
+                                                if (periode.sluttTidspunkt ==
                                                     null
                                                 ) {
                                                     ArbeidssokerperiodeResponse.Status.Startet
@@ -137,8 +137,8 @@ internal fun Application.personApi(
                             .firstOrNull()
                     val meldedato: LocalDateTime? =
                         listOfNotNull(
-                            sisteArbeidssøkerperiode?.startet,
-                            sisteArbeidssøkerperiode?.sisteBekreftelse,
+                            sisteArbeidssøkerperiode?.startTidspunkt,
+                            sisteArbeidssøkerperiode?.sisteBekreftelsestidspunkt,
                         ).maxOrNull()
 
                     call.respond(

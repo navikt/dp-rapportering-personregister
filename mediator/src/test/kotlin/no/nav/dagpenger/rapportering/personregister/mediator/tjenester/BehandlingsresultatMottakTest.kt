@@ -103,17 +103,17 @@ class BehandlingsresultatMottakTest {
 
         hendelser.size shouldBe 1
         hendelser[0].ident shouldBe ident
-        hendelser[0].dato.toLocalDate() shouldBe now()
-        hendelser[0].startDato shouldBe fraOgMed1.atStartOfDay()
-        hendelser[0].sluttDato shouldBe tilOgMed1.atStartOfDay()
+        hendelser[0].motattTidspunkt.toLocalDate() shouldBe now()
+        hendelser[0].startTidspunkt shouldBe fraOgMed1.atStartOfDay()
+        hendelser[0].sluttTidspunkt shouldBe tilOgMed1.atStartOfDay()
         hendelser[0].referanseId shouldBe "$behandlingId-0"
         hendelser[0].utfall shouldBe true
 
         fremtidigeHendelser.size shouldBe 1
         fremtidigeHendelser[0].ident shouldBe ident
-        fremtidigeHendelser[0].dato.toLocalDate() shouldBe now()
-        fremtidigeHendelser[0].startDato shouldBe fraOgMed2.atStartOfDay()
-        fremtidigeHendelser[0].sluttDato shouldBe null
+        fremtidigeHendelser[0].motattTidspunkt.toLocalDate() shouldBe now()
+        fremtidigeHendelser[0].startTidspunkt shouldBe fraOgMed2.atStartOfDay()
+        fremtidigeHendelser[0].sluttTidspunkt shouldBe null
         fremtidigeHendelser[0].referanseId shouldBe "FREMTIDIG-START-$behandlingId-1"
         fremtidigeHendelser[0].utfall shouldBe false
 
@@ -167,9 +167,9 @@ class BehandlingsresultatMottakTest {
 
         hendelser.size shouldBe 1
         hendelser[0].ident shouldBe ident
-        hendelser[0].dato.toLocalDate() shouldBe now()
-        hendelser[0].startDato shouldBe fraOgMed.atStartOfDay()
-        hendelser[0].sluttDato shouldBe null
+        hendelser[0].motattTidspunkt.toLocalDate() shouldBe now()
+        hendelser[0].startTidspunkt shouldBe fraOgMed.atStartOfDay()
+        hendelser[0].sluttTidspunkt shouldBe null
         hendelser[0].referanseId shouldBe "$behandlingId-0"
         hendelser[0].utfall shouldBe true
     }
@@ -338,8 +338,8 @@ class BehandlingsresultatMottakTest {
             personMediator.behandle(
                 withArg<VedtakHendelse> { vedtakHendelse ->
                     vedtakHendelse.ident shouldBe ident
-                    vedtakHendelse.startDato shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
-                    vedtakHendelse.sluttDato shouldBe null
+                    vedtakHendelse.startTidspunkt shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
+                    vedtakHendelse.sluttTidspunkt shouldBe null
                     vedtakHendelse.referanseId shouldBe "$behandlingId-0"
                     vedtakHendelse.utfall shouldBe true
                 },
@@ -397,8 +397,8 @@ class BehandlingsresultatMottakTest {
             personMediator.behandle(
                 withArg<VedtakHendelse> { vedtakHendelse ->
                     vedtakHendelse.ident shouldBe ident
-                    vedtakHendelse.startDato shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
-                    vedtakHendelse.sluttDato shouldBe null
+                    vedtakHendelse.startTidspunkt shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
+                    vedtakHendelse.sluttTidspunkt shouldBe null
                     vedtakHendelse.referanseId shouldBe "$behandlingId-0"
                     vedtakHendelse.utfall shouldBe true
                 },
@@ -460,8 +460,8 @@ class BehandlingsresultatMottakTest {
             fremtidigHendelseMediator.behandle(
                 withArg<VedtakHendelse> { vedtakHendelse ->
                     vedtakHendelse.ident shouldBe ident
-                    vedtakHendelse.startDato shouldBe fremtidigFraOgMed.atStartOfDay()
-                    vedtakHendelse.sluttDato shouldBe null
+                    vedtakHendelse.startTidspunkt shouldBe fremtidigFraOgMed.atStartOfDay()
+                    vedtakHendelse.sluttTidspunkt shouldBe null
                     vedtakHendelse.referanseId shouldBe "FREMTIDIG-START-$behandlingId-1"
                     vedtakHendelse.utfall shouldBe true
                 },
@@ -517,8 +517,8 @@ class BehandlingsresultatMottakTest {
             fremtidigHendelseMediator.behandle(
                 withArg<VedtakHendelse> { vedtakHendelse ->
                     vedtakHendelse.ident shouldBe ident
-                    vedtakHendelse.startDato shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
-                    vedtakHendelse.sluttDato shouldBe fremtidigTilOgMed.atStartOfDay()
+                    vedtakHendelse.startTidspunkt shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
+                    vedtakHendelse.sluttTidspunkt shouldBe fremtidigTilOgMed.atStartOfDay()
                     vedtakHendelse.referanseId shouldBe "FREMTIDIG-STANS-$behandlingId-0"
                     vedtakHendelse.utfall shouldBe true
                 },
@@ -572,8 +572,8 @@ class BehandlingsresultatMottakTest {
             fremtidigHendelseMediator.behandle(
                 withArg<VedtakHendelse> { vedtakHendelse ->
                     vedtakHendelse.ident shouldBe ident
-                    vedtakHendelse.startDato shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
-                    vedtakHendelse.sluttDato shouldBe now().atStartOfDay()
+                    vedtakHendelse.startTidspunkt shouldBe LocalDate.of(2020, 2, 2).atStartOfDay()
+                    vedtakHendelse.sluttTidspunkt shouldBe now().atStartOfDay()
                     vedtakHendelse.referanseId shouldBe "FREMTIDIG-STANS-$behandlingId-0"
                     vedtakHendelse.utfall shouldBe true
                 },
@@ -625,8 +625,8 @@ class BehandlingsresultatMottakTest {
         hendelser[0].referanseId shouldBe "$behandlingId-0"
         fremtidigeHendelser.size shouldBe 1
         fremtidigeHendelser[0].referanseId shouldBe "FREMTIDIG-STANS-$behandlingId-0"
-        fremtidigeHendelser[0].startDato shouldBe fraOgMed.atStartOfDay()
-        fremtidigeHendelser[0].sluttDato shouldBe tilOgMed.atStartOfDay()
+        fremtidigeHendelser[0].startTidspunkt shouldBe fraOgMed.atStartOfDay()
+        fremtidigeHendelser[0].sluttTidspunkt shouldBe tilOgMed.atStartOfDay()
 
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
     }

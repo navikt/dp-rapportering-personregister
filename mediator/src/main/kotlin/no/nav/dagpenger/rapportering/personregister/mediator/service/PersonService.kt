@@ -211,10 +211,10 @@ class PersonService(
     ) {
         val overtatteArbeidssøkerperioder =
             gjeldendePerson.arbeidssøkerperioder.filter {
-                it.avsluttet == null && it.overtattBekreftelse == true
+                it.sluttTidspunkt == null && it.overtattBekreftelse == true
             }
         if (overtatteArbeidssøkerperioder.size > 1) {
-            val nyesteOvertattePeriode = overtatteArbeidssøkerperioder.maxByOrNull { it.startet }
+            val nyesteOvertattePeriode = overtatteArbeidssøkerperioder.maxByOrNull { it.startTidspunkt }
             sikkerLogg.info { "Nyeste overtatte periode er ${nyesteOvertattePeriode?.periodeId}" }
             val arbeidssøkerperioder =
                 gjeldendePerson.arbeidssøkerperioder.map { arbeidssøkerperiode ->
