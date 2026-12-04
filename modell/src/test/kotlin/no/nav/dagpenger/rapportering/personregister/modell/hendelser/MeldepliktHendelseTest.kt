@@ -15,17 +15,17 @@ class MeldepliktHendelseTest {
     @Test
     fun `Ignorer hendelsen der den gjelder tilbake i tid`() =
         testPerson {
-            behandle(meldepliktHendelse(startDato = nå, status = true))
-            behandle(meldepliktHendelse(startDato = tidligere, sluttDato = nå.minusDays(1), status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = true))
+            behandle(meldepliktHendelse(startTidspunkt = tidligere, sluttTidspunkt = nå.minusDays(1), status = false))
 
             meldeplikt shouldBe true
         }
 
     @Test
-    fun `Ikke ignorer hendelse der startDato gjelder tilbake i tid, men sluttDato ikke er satt`() =
+    fun `Ikke ignorer hendelse der startTidspunkt gjelder tilbake i tid, men sluttTidspunkt ikke er satt`() =
         testPerson {
-            behandle(meldepliktHendelse(startDato = nå, status = true))
-            behandle(meldepliktHendelse(startDato = tidligere, sluttDato = null, status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = true))
+            behandle(meldepliktHendelse(startTidspunkt = tidligere, sluttTidspunkt = null, status = false))
 
             meldeplikt shouldBe false
         }
@@ -33,8 +33,8 @@ class MeldepliktHendelseTest {
     @Test
     fun `behandler hendelsen`() =
         testPerson {
-            behandle(meldepliktHendelse(startDato = tidligere, status = true))
-            behandle(meldepliktHendelse(startDato = nå, status = false))
+            behandle(meldepliktHendelse(startTidspunkt = tidligere, status = true))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = false))
 
             meldeplikt shouldBe false
         }
@@ -42,20 +42,20 @@ class MeldepliktHendelseTest {
     @Test
     fun `behandler flere hendelser i riktig rekkefølge`() =
         testPerson {
-            behandle(meldepliktHendelse(startDato = nå, status = false))
-            behandle(meldepliktHendelse(startDato = nå.minusDays(1), status = false))
-            behandle(meldepliktHendelse(startDato = nå.plusDays(2), status = true))
-            behandle(meldepliktHendelse(startDato = nå.minusDays(2), sluttDato = nå, status = false))
-            behandle(meldepliktHendelse(startDato = nå.minusDays(2), sluttDato = nå.minusMinutes(1), status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå.minusDays(1), status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå.plusDays(2), status = true))
+            behandle(meldepliktHendelse(startTidspunkt = nå.minusDays(2), sluttTidspunkt = nå, status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå.minusDays(2), sluttTidspunkt = nå.minusMinutes(1), status = false))
 
             meldeplikt shouldBe true
         }
 
     @Test
-    fun `behandler hendelse med samme startdato som eksisterende`() =
+    fun `behandler hendelse med samme startTidspunkt som eksisterende`() =
         testPerson {
-            behandle(meldepliktHendelse(startDato = nå, status = true))
-            behandle(meldepliktHendelse(startDato = nå, status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = true))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = false))
 
             meldeplikt shouldBe false
         }
@@ -64,7 +64,7 @@ class MeldepliktHendelseTest {
     fun `oppdaterer status når krav oppfylles`() =
         arbeidssøker {
             setMeldegruppe("DAGP")
-            behandle(meldepliktHendelse(startDato = nå, status = true))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = true))
 
             status shouldBe Status.DAGPENGERBRUKER
         }
@@ -72,7 +72,7 @@ class MeldepliktHendelseTest {
     @Test
     fun `oppdaterer status når krav ikke oppfylles`() =
         arbeidssøker {
-            behandle(meldepliktHendelse(startDato = nå, status = false))
+            behandle(meldepliktHendelse(startTidspunkt = nå, status = false))
 
             status shouldBe Status.IKKE_DAGPENGERBRUKER
         }

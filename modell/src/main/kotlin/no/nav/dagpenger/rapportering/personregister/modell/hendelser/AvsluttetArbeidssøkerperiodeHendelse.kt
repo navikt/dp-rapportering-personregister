@@ -12,16 +12,16 @@ data class AvsluttetArbeidssøkerperiodeHendelse(
     override val korrelasjonsId: UUID,
     override val periodeId: UUID,
     override val ident: String,
-    override val startDato: LocalDateTime,
-    override val sluttDato: LocalDateTime,
-    override val dato: LocalDateTime = now(),
+    override val startTidspunkt: LocalDateTime,
+    override val sluttTidspunkt: LocalDateTime,
+    override val motattTidspunkt: LocalDateTime = now(),
 ) : ArbeidssøkerperiodeHendelse(periodeId) {
     override fun behandle(person: Person) {
         person.hendelser.add(this)
 
         person.arbeidssøkerperioder
             .find { it.periodeId == periodeId }
-            ?.let { it.avsluttet = sluttDato }
+            ?.let { it.sluttTidspunkt = sluttTidspunkt }
             ?: run { person.leggTilNyArbeidssøkerperiode(this) }
 
         person

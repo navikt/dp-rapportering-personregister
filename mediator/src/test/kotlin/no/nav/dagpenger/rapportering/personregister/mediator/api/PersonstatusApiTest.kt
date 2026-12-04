@@ -197,9 +197,9 @@ class PersonstatusApiTest : ApiTestSetup() {
                         VedtakHendelse(
                             korrelasjonsId = UUIDv7.newUuid(),
                             ident = ident,
-                            startDato = now(),
+                            startTidspunkt = now(),
                             referanseId = "ref",
-                            sluttDato = now(),
+                            sluttTidspunkt = now(),
                             utfall = true,
                             behandlingskjedeId = "behandlingskjedeId",
                         ),

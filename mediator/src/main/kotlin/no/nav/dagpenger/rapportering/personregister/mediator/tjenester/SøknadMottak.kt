@@ -91,7 +91,7 @@ class SøknadMottak(
 
     private fun JsonMessage.tilHendelse(korrelasjonsId: UUID): SøknadHendelse {
         val ident = this["fødselsnummer"].asString()
-        val dato = LocalDateTime.parse(this["datoRegistrert"].asString())
+        val tidspunkt = LocalDateTime.parse(this["datoRegistrert"].asString())
 
         val referanseId =
             if (!this[QUIZ_SØKNAD_ID_NØKKEL].isMissingNode) {
@@ -105,8 +105,8 @@ class SøknadMottak(
         return SøknadHendelse(
             korrelasjonsId = korrelasjonsId,
             ident = ident,
-            dato = dato,
-            startDato = dato,
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = tidspunkt,
             referanseId = referanseId,
         )
     }

@@ -61,11 +61,11 @@ class PersonTest {
                 val nå = LocalDateTime.now()
                 val søknadId = "456"
                 hendelser.add(søknadHendelse(referanseId = søknadId))
-                val vedtakHendelse = vedtakHendelse(startDato = nå, utfall = true)
+                val vedtakHendelse = vedtakHendelse(startTidspunkt = nå, utfall = true)
                 behandle(vedtakHendelse)
 
                 ansvarligSystem shouldBe DP
-                this skalHaSendtStartMeldingFor Periode(vedtakHendelse.startDato, vedtakHendelse.sluttDato)
+                this skalHaSendtStartMeldingFor Periode(vedtakHendelse.startTidspunkt, vedtakHendelse.sluttTidspunkt)
                 arbeidssøkerperiodeObserver skalHaSendtOvertakelseFor this
                 this.status shouldBe DAGPENGERBRUKER
             }
@@ -76,7 +76,7 @@ class PersonTest {
                 val nå = LocalDateTime.now()
                 val søknadId = "456"
                 hendelser.add(søknadHendelse(referanseId = søknadId))
-                behandle(vedtakHendelse(startDato = nå, utfall = false))
+                behandle(vedtakHendelse(startTidspunkt = nå, utfall = false))
 
                 ansvarligSystem shouldBe DP
                 this skalHaSendtStoppMeldingFor Periode(nå, null, false)
@@ -89,13 +89,13 @@ class PersonTest {
                 val nå = LocalDateTime.now()
                 val søknadId = "456"
                 hendelser.add(søknadHendelse(referanseId = søknadId))
-                behandle(vedtakHendelse(startDato = nå, utfall = true))
+                behandle(vedtakHendelse(startTidspunkt = nå, utfall = true))
 
-                val stansVedtak = vedtakHendelse(startDato = nå, utfall = false)
+                val stansVedtak = vedtakHendelse(startTidspunkt = nå, utfall = false)
                 behandle(stansVedtak)
 
                 ansvarligSystem shouldBe DP
-                this skalHaSendtStoppMeldingFor Periode(stansVedtak.startDato, stansVedtak.sluttDato, harRett = false)
+                this skalHaSendtStoppMeldingFor Periode(stansVedtak.startTidspunkt, stansVedtak.sluttTidspunkt, harRett = false)
                 this.status shouldBe IKKE_DAGPENGERBRUKER
                 arbeidssøkerperiodeObserver skalHaFrasagtAnsvaretFor this
             }
@@ -106,13 +106,13 @@ class PersonTest {
                 val søknadId = "456"
                 hendelser.add(søknadHendelse(referanseId = søknadId))
                 val nå = LocalDateTime.now()
-                behandle(vedtakHendelse(startDato = nå, utfall = true))
+                behandle(vedtakHendelse(startTidspunkt = nå, utfall = true))
 
-                val stansVedtak = vedtakHendelse(startDato = nå.minusDays(2), sluttDato = nå.minusDays(1), utfall = true)
+                val stansVedtak = vedtakHendelse(startTidspunkt = nå.minusDays(2), sluttTidspunkt = nå.minusDays(1), utfall = true)
                 behandle(stansVedtak)
 
                 ansvarligSystem shouldBe DP
-                this skalHaSendtStoppMeldingFor Periode(stansVedtak.startDato, stansVedtak.sluttDato, harRett = true)
+                this skalHaSendtStoppMeldingFor Periode(stansVedtak.startTidspunkt, stansVedtak.sluttTidspunkt, harRett = true)
                 this.status shouldBe IKKE_DAGPENGERBRUKER
                 arbeidssøkerperiodeObserver skalHaFrasagtAnsvaretFor this
             }
@@ -147,8 +147,8 @@ class PersonTest {
         fun `behandler AnnenMeldegruppeHendelse for bruker som vi allerede har tatt ansvar for arbeidssøkerbekreftelse`() =
             arbeidssøker(overtattBekreftelse = true) {
                 behandle(meldepliktHendelse(status = true))
-                behandle(dagpengerMeldegruppeHendelse(startDato = nå))
-                behandle(annenMeldegruppeHendelse(startDato = senere))
+                behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
+                behandle(annenMeldegruppeHendelse(startTidspunkt = senere))
 
                 status shouldBe IKKE_DAGPENGERBRUKER
                 arbeidssøkerperiodeObserver skalHaFrasagtAnsvaretFor this
@@ -195,9 +195,9 @@ class PersonTest {
         fun `behandler MeldepliktHendelse for Dagpengerbruker som ikke lenger oppfyller kravet `() =
             arbeidssøker {
                 behandle(meldepliktHendelse(status = true))
-                behandle(dagpengerMeldegruppeHendelse(startDato = nå))
+                behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
 
-                behandle(annenMeldegruppeHendelse(startDato = senere))
+                behandle(annenMeldegruppeHendelse(startTidspunkt = senere))
                 behandle(meldepliktHendelse(status = true))
 
                 status shouldBe IKKE_DAGPENGERBRUKER
@@ -283,25 +283,25 @@ class PersonTest {
     ) = SøknadHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
-        startDato = dato,
+        motattTidspunkt = dato,
+        startTidspunkt = dato,
         referanseId = referanseId,
     )
 
     private fun vedtakHendelse(
         dato: LocalDateTime = nå,
-        startDato: LocalDateTime,
-        sluttDato: LocalDateTime? = null,
+        startTidspunkt: LocalDateTime,
+        sluttTidspunkt: LocalDateTime? = null,
         referanseId: String = "123",
         utfall: Boolean,
         korrelasjonsId: UUID = UUID.randomUUID(),
     ) = VedtakHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
-        startDato = startDato,
+        motattTidspunkt = dato,
+        startTidspunkt = startTidspunkt,
         referanseId = referanseId,
-        sluttDato = sluttDato,
+        sluttTidspunkt = sluttTidspunkt,
         utfall = utfall,
         behandlingskjedeId = null,
     )
@@ -313,10 +313,10 @@ class PersonTest {
     ) = MeldepliktHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
+        motattTidspunkt = dato,
         referanseId = "123",
-        startDato = dato.plusDays(1),
-        sluttDato = null,
+        startTidspunkt = dato.plusDays(1),
+        sluttTidspunkt = null,
         statusMeldeplikt = status,
         harMeldtSeg = true,
     )
@@ -326,8 +326,8 @@ class PersonTest {
             korrelasjonsId = UUID.randomUUID(),
             periodeId = UUID.randomUUID(),
             ident = ident,
-            dato = nå,
-            startDato = tidligere,
+            motattTidspunkt = nå,
+            startTidspunkt = tidligere,
         )
 
     private fun avsluttetArbeidssøkerperiodeHendelse() =
@@ -335,17 +335,17 @@ class PersonTest {
             korrelasjonsId = UUID.randomUUID(),
             periodeId = periodeId,
             ident = ident,
-            startDato = tidligere,
-            sluttDato = nå,
-            dato = nå,
+            startTidspunkt = tidligere,
+            sluttTidspunkt = nå,
+            motattTidspunkt = nå,
         )
 
     private fun ikkeMeldtSegPå21DagerHendelse() =
         IkkeMeldtSegPå21DagerHendelse(
             korrelasjonsId = UUID.randomUUID(),
             ident = ident,
-            dato = nå,
-            startDato = nå,
+            motattTidspunkt = nå,
+            startTidspunkt = nå,
             referanseId = UUID.randomUUID().toString(),
         )
 }
@@ -367,21 +367,21 @@ infix fun PersonObserver.skalHaFrasagtSegAnsvaretMedFristBruttFor(person: Person
 }
 
 infix fun Person.skalHaSendtStartMeldingFor(periode: Periode) {
-    verify(exactly = 1) { sendStartMeldingTilMeldekortregister(periode.startDato, periode.sluttDato, any()) }
+    verify(exactly = 1) { sendStartMeldingTilMeldekortregister(periode.startTidspunkt, periode.sluttTidspunkt, any()) }
 }
 
 infix fun Person.skalHaSendtStoppMeldingFor(periode: Periode) {
     verify(
         exactly = 1,
-    ) { sendStoppMeldingTilMeldekortregister(periode.startDato, periode.sluttDato, requireNotNull(periode.harRett), any()) }
+    ) { sendStoppMeldingTilMeldekortregister(periode.startTidspunkt, periode.sluttTidspunkt, requireNotNull(periode.harRett), any()) }
 }
 
 infix fun Person.skalIkkeHaSendtStoppMeldingFor(periode: Periode) {
-    verify(exactly = 0) { sendStoppMeldingTilMeldekortregister(periode.startDato, periode.sluttDato, any(), any()) }
+    verify(exactly = 0) { sendStoppMeldingTilMeldekortregister(periode.startTidspunkt, periode.sluttTidspunkt, any(), any()) }
 }
 
 data class Periode(
-    val startDato: LocalDateTime,
-    val sluttDato: LocalDateTime? = null,
+    val startTidspunkt: LocalDateTime,
+    val sluttTidspunkt: LocalDateTime? = null,
     val harRett: Boolean? = null,
 )

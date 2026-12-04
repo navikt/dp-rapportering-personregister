@@ -53,7 +53,7 @@ class PersonMediator(
     ): Unit =
         actionTimer.timedAction("behandle_DagpengerMeldegruppeHendelse") {
             logger.info { "Behandler dagpenger meldegruppe hendelse: ${hendelse.referanseId}" }
-            if (hendelse.sluttDato.erIFortid()) {
+            if (hendelse.sluttTidspunkt.erIFortid()) {
                 logger.info { "DagpengerMeldegruppeHendelse med referanseId ${hendelse.referanseId} gjelder tilbake i tid. Ignorerer." }
             } else {
                 personService
@@ -83,7 +83,7 @@ class PersonMediator(
     fun behandle(hendelse: AnnenMeldegruppeHendelse) =
         actionTimer.timedAction("behandle_AnnenMeldegruppeHendelse") {
             logger.info { "Behandler annen meldegruppe hendelse: ${hendelse.referanseId}" }
-            if (hendelse.sluttDato.erIFortid()) {
+            if (hendelse.sluttTidspunkt.erIFortid()) {
                 logger.info { "AnnenMeldegruppeHendelse med referanseId ${hendelse.referanseId} gjelder tilbake i tid. Ignorerer." }
             } else {
                 personService

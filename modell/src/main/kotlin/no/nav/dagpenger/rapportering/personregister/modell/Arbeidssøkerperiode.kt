@@ -6,11 +6,11 @@ import java.util.UUID
 data class Arbeidssøkerperiode(
     val periodeId: UUID,
     val ident: String,
-    val startet: LocalDateTime,
-    var avsluttet: LocalDateTime?,
+    val startTidspunkt: LocalDateTime,
+    var sluttTidspunkt: LocalDateTime?,
     var overtattBekreftelse: Boolean?,
     var årsakTilUtmelding: ÅrsakTilUtmelding? = null,
-    val sisteBekreftelse: LocalDateTime? = null,
+    val sisteBekreftelsestidspunkt: LocalDateTime? = null,
 ) {
     enum class ÅrsakTilUtmelding(
         val dbValue: String,
@@ -26,7 +26,7 @@ data class Arbeidssøkerperiode(
     }
 }
 
-fun Arbeidssøkerperiode.avregistrert(): Boolean = avsluttet != null
+fun Arbeidssøkerperiode.avregistrert(): Boolean = sluttTidspunkt != null
 
 val List<Arbeidssøkerperiode>.gjeldende: Arbeidssøkerperiode?
     get() = this.firstOrNull { !it.avregistrert() }

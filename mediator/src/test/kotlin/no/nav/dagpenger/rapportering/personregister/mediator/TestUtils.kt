@@ -9,12 +9,12 @@ import java.util.UUID
 fun lagSøknadHendelse(
     ident: String,
     referanseId: String = "123",
-    startDato: LocalDateTime = now(),
+    startTidspunkt: LocalDateTime = now(),
     korrelasjonsId: UUID = UUIDv7.newUuid(),
 ) = SøknadHendelse(
     korrelasjonsId = korrelasjonsId,
     ident = ident,
     referanseId = referanseId,
-    dato = now(),
-    startDato = startDato,
+    motattTidspunkt = now(),
+    startTidspunkt = startTidspunkt,
 )

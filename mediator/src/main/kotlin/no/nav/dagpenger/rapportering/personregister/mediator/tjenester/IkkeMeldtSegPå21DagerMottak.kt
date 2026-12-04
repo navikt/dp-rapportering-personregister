@@ -66,8 +66,8 @@ class IkkeMeldtSegPå21DagerMottak(
                 IkkeMeldtSegPå21DagerHendelse(
                     korrelasjonsId = korrelasjonsId,
                     ident = ident,
-                    dato = LocalDateTime.now(),
-                    startDato = LocalDateTime.now(),
+                    motattTidspunkt = LocalDateTime.now(),
+                    startTidspunkt = LocalDateTime.now(),
                     referanseId = referanseId,
                 )
 

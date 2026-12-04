@@ -28,7 +28,7 @@ class MeldepliktMediator(
     fun behandle(hendelse: MeldepliktHendelse) =
         actionTimer.timedAction("behandle_MeldepliktHendelse") {
             logger.info { "Behandler meldeplikthendelse: ${hendelse.referanseId} med status: ${hendelse.statusMeldeplikt}" }
-            if (hendelse.sluttDato.erIFortid()) {
+            if (hendelse.sluttTidspunkt.erIFortid()) {
                 logger.info { "MeldepliktHendelse med referanseId ${hendelse.referanseId} gjelder tilbake i tid. Ignorerer." }
             } else {
                 behandleHendelse(hendelse)
@@ -59,8 +59,8 @@ class MeldepliktMediator(
                                     korrelasjonsId = korrelasjonsId,
                                     ident = person.ident,
                                     referanseId = UUIDv7.newUuid().toString(),
-                                    startDato = now(),
-                                    sluttDato = null,
+                                    startTidspunkt = now(),
+                                    sluttTidspunkt = null,
                                     statusMeldeplikt = meldeplikt,
                                     harMeldtSeg = harMeldtSeg,
                                 ).also { hendelse ->

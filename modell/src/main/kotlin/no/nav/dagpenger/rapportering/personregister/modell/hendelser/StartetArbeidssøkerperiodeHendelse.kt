@@ -2,6 +2,7 @@ package no.nav.dagpenger.rapportering.personregister.modell.hendelser
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import no.nav.dagpenger.rapportering.personregister.modell.AnsvarligSystem
+import no.nav.dagpenger.rapportering.personregister.modell.Arbeidssøkerperiode
 import no.nav.dagpenger.rapportering.personregister.modell.Person
 import no.nav.dagpenger.rapportering.personregister.modell.erArbeidssøker
 import no.nav.dagpenger.rapportering.personregister.modell.gjeldende
@@ -21,10 +22,11 @@ data class StartetArbeidssøkerperiodeHendelse(
     override val korrelasjonsId: UUID,
     override val periodeId: UUID,
     override val ident: String,
-    override val dato: LocalDateTime = LocalDateTime.now(),
-    override val startDato: LocalDateTime,
+    override val motattTidspunkt: LocalDateTime = LocalDateTime.now(),
+    override val startTidspunkt: LocalDateTime,
+    val arbeidssøkerperioder: List<Arbeidssøkerperiode> = emptyList(),
 ) : ArbeidssøkerperiodeHendelse(periodeId) {
-    override val sluttDato = null
+    override val sluttTidspunkt = null
 
     override fun behandle(person: Person) {
         logger.info { "Starter behandling av arbeidssøkerperiodeHendelse, periodeId=$periodeId, korrelasjonsId=$korrelasjonsId" }
@@ -49,7 +51,7 @@ private fun settDpRettOgSendStartmelding(
     korrelasjonsId: UUID,
 ) {
     if (person.ansvarligSystem == AnsvarligSystem.DP && person.erArbeidssøker && !person.harRettTilDp) {
-        val nyesteSøknad = person.hendelser.filterIsInstance<SøknadHendelse>().maxByOrNull { it.startDato }
+        val nyesteSøknad = person.hendelser.filterIsInstance<SøknadHendelse>().maxByOrNull { it.startTidspunkt }
 
         if (nyesteSøknad == null) {
             val melding =
@@ -61,7 +63,7 @@ private fun settDpRettOgSendStartmelding(
             return
         }
 
-        if (person.harVedtakSomGjelderPåEllerEtter(nyesteSøknad.startDato.toLocalDate())) {
+        if (person.harVedtakSomGjelderPåEllerEtter(nyesteSøknad.startTidspunkt.toLocalDate())) {
             logger.info {
                 "Det finnes et vedtak som gjelder på eller etter brukerens nyeste søknad. " +
                     "Søknaden antas å være ferdigbehandlet tidligere og brukeren har ingen aktiv søknad.  " +
@@ -79,7 +81,7 @@ private fun settDpRettOgSendStartmelding(
 
         person.setHarRettTilDp(true)
         person.sendStartMeldingTilMeldekortregister(
-            fraOgMed = nyesteSøknad.startDato,
+            fraOgMed = nyesteSøknad.startTidspunkt,
             korrelasjonsId = korrelasjonsId,
         )
     }
@@ -87,8 +89,8 @@ private fun settDpRettOgSendStartmelding(
 
 private fun Person.harVedtakSomGjelderPåEllerEtter(søknadStartDato: LocalDate): Boolean =
     hendelser.filterIsInstance<VedtakHendelse>().any { vedtak ->
-        val vedtakStartDato = vedtak.startDato.toLocalDate()
-        val vedtakSluttDato = vedtak.sluttDato?.toLocalDate()
+        val vedtakStartDato = vedtak.startTidspunkt.toLocalDate()
+        val vedtakSluttDato = vedtak.sluttTidspunkt?.toLocalDate()
 
         val gjelderPåSøknadsdato =
             !vedtakStartDato.isAfter(søknadStartDato) &&
@@ -109,7 +111,9 @@ private fun oppdaterGjeldendeperiode(
                     "periodeId=$periodeId, korrelasjonsId=${hendelse.korrelasjonsId}"
             logger.warn { melding }
             sikkerLogg.warn { "$melding, ident=${person.ident}" }
-            avsluttet = LocalDateTime.now()
+            sluttTidspunkt =
+                hendelse.arbeidssøkerperioder.firstOrNull { periode -> periode.periodeId == this.periodeId }?.sluttTidspunkt
+                    ?: LocalDateTime.now()
             overtattBekreftelse = false
         }
 

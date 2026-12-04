@@ -18,10 +18,10 @@ private val logger = KotlinLogging.logger {}
 data class MeldepliktHendelse(
     override val korrelasjonsId: UUID,
     override val ident: String,
-    override val dato: LocalDateTime = now(),
+    override val motattTidspunkt: LocalDateTime = now(),
     override val referanseId: String,
-    override val startDato: LocalDateTime,
-    override val sluttDato: LocalDateTime?,
+    override val startTidspunkt: LocalDateTime,
+    override val sluttTidspunkt: LocalDateTime?,
     val statusMeldeplikt: Boolean,
     val harMeldtSeg: Boolean,
     override val kilde: Kildesystem = Kildesystem.Arena,
@@ -54,8 +54,8 @@ data class MeldepliktHendelse(
 private fun MeldepliktHendelse.gjelderTilbakeITid(person: Person) =
     person.hendelser
         .filterIsInstance<MeldepliktHendelse>()
-        .maxByOrNull { it.startDato }
+        .maxByOrNull { it.startTidspunkt }
         ?.let { sisteMeldepliktHendelse ->
-            this.startDato.isBefore(sisteMeldepliktHendelse.startDato) &&
-                this.sluttDato?.erIFortid() == true
+            this.startTidspunkt.isBefore(sisteMeldepliktHendelse.startTidspunkt) &&
+                this.sluttTidspunkt?.erIFortid() == true
         } ?: false

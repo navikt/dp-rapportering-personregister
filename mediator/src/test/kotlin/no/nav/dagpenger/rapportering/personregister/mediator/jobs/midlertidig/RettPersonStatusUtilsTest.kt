@@ -28,11 +28,11 @@ class RettPersonStatusUtilsTest {
                 setStatus(Status.DAGPENGERBRUKER)
                 hendelser.addAll(
                     listOf(
-                        meldepliktHendelse(dato = tidligere, status = false),
-                        personSynkroniseringHendelse(dato = nå, startDato = tidligere, referanseId = "123"),
+                        meldepliktHendelse(tidspunkt = tidligere, status = false),
+                        personSynkroniseringHendelse(tidspunkt = nå, startTidspunkt = tidligere, referanseId = "123"),
                         annenMeldegruppeHendelse(
-                            dato = tidligere,
-                            startDato = tidligere,
+                            tidspunkt = tidligere,
+                            startTidspunkt = tidligere,
                             referanseId = "456",
                         ),
                     ),
@@ -54,12 +54,12 @@ class RettPersonStatusUtilsTest {
                 setStatus(Status.DAGPENGERBRUKER)
                 hendelser.addAll(
                     listOf(
-                        meldepliktHendelse(dato = tidligere, status = false),
-                        personSynkroniseringHendelse(dato = nå, startDato = nå, referanseId = "123"),
-                        personSynkroniseringHendelse(dato = nå, startDato = nå.minusHours(2), referanseId = "123"),
+                        meldepliktHendelse(tidspunkt = tidligere, status = false),
+                        personSynkroniseringHendelse(tidspunkt = nå, startTidspunkt = nå, referanseId = "123"),
+                        personSynkroniseringHendelse(tidspunkt = nå, startTidspunkt = nå.minusHours(2), referanseId = "123"),
                         annenMeldegruppeHendelse(
-                            dato = tidligere,
-                            startDato = tidligere,
+                            tidspunkt = tidligere,
+                            startTidspunkt = tidligere,
                             referanseId = "456",
                         ),
                     ),
@@ -81,11 +81,11 @@ class RettPersonStatusUtilsTest {
                 setStatus(Status.DAGPENGERBRUKER)
                 hendelser.addAll(
                     listOf(
-                        dagpengerMeldegruppeHendelse(dato = tidligere, startDato = nå),
-                        personSynkroniseringHendelse(dato = nå, startDato = nå, referanseId = "123"),
+                        dagpengerMeldegruppeHendelse(tidspunkt = tidligere, startTidspunkt = nå),
+                        personSynkroniseringHendelse(tidspunkt = nå, startTidspunkt = nå, referanseId = "123"),
                         annenMeldegruppeHendelse(
-                            dato = nå,
-                            startDato = nå,
+                            tidspunkt = nå,
+                            startTidspunkt = nå,
                             referanseId = "456",
                         ),
                     ),
@@ -105,8 +105,8 @@ class RettPersonStatusUtilsTest {
                 Person(ident).apply {
                     hendelser.addAll(
                         listOf(
-                            meldepliktHendelse(dato = tidligere, status = false),
-                            personSynkroniseringHendelse(dato = nå, referanseId = "123"),
+                            meldepliktHendelse(tidspunkt = tidligere, status = false),
+                            personSynkroniseringHendelse(tidspunkt = nå, referanseId = "123"),
                         ),
                     )
                 }
@@ -137,8 +137,8 @@ class RettPersonStatusUtilsTest {
                 Person(ident).apply {
                     hendelser.addAll(
                         listOf(
-                            meldepliktHendelse(dato = nå, status = false),
-                            meldepliktHendelse(dato = tidligere, status = true),
+                            meldepliktHendelse(tidspunkt = nå, status = false),
+                            meldepliktHendelse(tidspunkt = tidligere, status = true),
                         ),
                     )
                 }
@@ -154,8 +154,8 @@ class RettPersonStatusUtilsTest {
                 Person(ident).apply {
                     hendelser.addAll(
                         listOf(
-                            meldepliktHendelse(dato = tidligere.minusDays(1), startDato = nå, status = true),
-                            meldepliktHendelse(dato = nå, startDato = tidligere, status = false),
+                            meldepliktHendelse(tidspunkt = tidligere.minusDays(1), startTidspunkt = nå, status = true),
+                            meldepliktHendelse(tidspunkt = nå, startTidspunkt = tidligere, status = false),
                         ),
                     )
                 }
@@ -171,8 +171,8 @@ class RettPersonStatusUtilsTest {
                 Person(ident).apply {
                     hendelser.addAll(
                         listOf(
-                            meldepliktHendelse(dato = nå, status = true),
-                            meldepliktHendelse(dato = tidligere, status = true),
+                            meldepliktHendelse(tidspunkt = nå, status = true),
+                            meldepliktHendelse(tidspunkt = tidligere, status = true),
                         ),
                     )
                 }
@@ -209,11 +209,11 @@ class RettPersonStatusUtilsTest {
                     hendelser.addAll(
                         listOf(
                             annenMeldegruppeHendelse(
-                                dato = nå,
+                                tidspunkt = nå,
                                 referanseId = "123",
                             ),
                             dagpengerMeldegruppeHendelse(
-                                dato = tidligere,
+                                tidspunkt = tidligere,
                                 referanseId = "123",
                             ),
                         ),
@@ -232,11 +232,11 @@ class RettPersonStatusUtilsTest {
                     hendelser.addAll(
                         listOf(
                             dagpengerMeldegruppeHendelse(
-                                dato = nå,
+                                tidspunkt = nå,
                                 referanseId = "123",
                             ),
                             dagpengerMeldegruppeHendelse(
-                                dato = tidligere,
+                                tidspunkt = tidligere,
                                 referanseId = "456",
                             ),
                         ),
@@ -255,11 +255,11 @@ class RettPersonStatusUtilsTest {
                     hendelser.addAll(
                         listOf(
                             annenMeldegruppeHendelse(
-                                dato = nå,
+                                tidspunkt = nå,
                                 referanseId = "123",
                             ),
                             annenMeldegruppeHendelse(
-                                dato = tidligere,
+                                tidspunkt = tidligere,
                                 referanseId = "456",
                             ),
                         ),
@@ -275,8 +275,8 @@ class RettPersonStatusUtilsTest {
         @Test
         fun `oppfyller krav ved å ha kun meldegruppe synk hendelser`() {
             val nå = LocalDateTime.now()
-            val hendelse1 = annenMeldegruppeHendelse(dato = nå, referanseId = "123")
-            val hendelse2 = personSynkroniseringHendelse(dato = nå.minusDays(1), referanseId = "456")
+            val hendelse1 = annenMeldegruppeHendelse(tidspunkt = nå, referanseId = "123")
+            val hendelse2 = personSynkroniseringHendelse(tidspunkt = nå.minusDays(1), referanseId = "456")
 
             arbeidssøker {
                 hendelser.addAll(listOf(hendelse1, hendelse2))
@@ -287,7 +287,7 @@ class RettPersonStatusUtilsTest {
         @Test
         fun `har kun personsynkroniseringhendelse`() {
             val nå = LocalDateTime.now()
-            val hendelse = personSynkroniseringHendelse(dato = nå)
+            val hendelse = personSynkroniseringHendelse(tidspunkt = nå)
             val søknad = SøknadHendelse(UUIDv7.newUuid(), ident, nå, nå, "123")
 
             arbeidssøker {
@@ -300,8 +300,8 @@ class RettPersonStatusUtilsTest {
         @Test
         fun `har kun personsynkronisering og DAGP hendelse`() {
             val nå = LocalDateTime.now()
-            val hendelse1 = personSynkroniseringHendelse(dato = nå)
-            val hendelse2 = dagpengerMeldegruppeHendelse(dato = nå, referanseId = "123")
+            val hendelse1 = personSynkroniseringHendelse(tidspunkt = nå)
+            val hendelse2 = dagpengerMeldegruppeHendelse(tidspunkt = nå, referanseId = "123")
 
             arbeidssøker {
                 hendelser.addAll(listOf(hendelse1, hendelse2))
@@ -312,8 +312,8 @@ class RettPersonStatusUtilsTest {
         @Test
         fun `har kun personsynkronisering og meldeplikt hendelse`() {
             val nå = LocalDateTime.now()
-            val hendelse1 = personSynkroniseringHendelse(dato = nå)
-            val hendelse2 = meldepliktHendelse(dato = nå, status = true)
+            val hendelse1 = personSynkroniseringHendelse(tidspunkt = nå)
+            val hendelse2 = meldepliktHendelse(tidspunkt = nå, status = true)
 
             arbeidssøker {
                 hendelser.addAll(listOf(hendelse1, hendelse2))
@@ -326,8 +326,8 @@ class RettPersonStatusUtilsTest {
             val nå = LocalDateTime.of(2023, 10, 1, 12, 0)
             val tidligere = LocalDateTime.of(2023, 9, 30, 12, 0)
 
-            val hendelse1 = dagpengerMeldegruppeHendelse(dato = nå, startDato = nå, referanseId = "123")
-            val hendelse2 = annenMeldegruppeHendelse(dato = tidligere, startDato = nå, referanseId = "456")
+            val hendelse1 = dagpengerMeldegruppeHendelse(tidspunkt = nå, startTidspunkt = nå, referanseId = "123")
+            val hendelse2 = annenMeldegruppeHendelse(tidspunkt = tidligere, startTidspunkt = nå, referanseId = "456")
 
             val person =
                 Person(ident)
@@ -398,7 +398,7 @@ class RettPersonStatusUtilsTest {
         fun `ingen PersonsynkroniseringHendelse`() {
             val nå = LocalDateTime.now()
             val hendelse1 = DagpengerMeldegruppeHendelse(UUIDv7.newUuid(), ident, nå, "456", nå, null, "DAGP", true)
-            val hendelse2 = meldepliktHendelse(dato = nå.minusDays(1), status = true)
+            val hendelse2 = meldepliktHendelse(tidspunkt = nå.minusDays(1), status = true)
 
             arbeidssøker {
                 hendelser.addAll(listOf(hendelse1, hendelse2))
@@ -474,7 +474,7 @@ class RettPersonStatusUtilsTest {
             val tidligere = nå.minusDays(1)
             val hendelse1 = DagpengerMeldegruppeHendelse(UUIDv7.newUuid(), ident, nå, "456", nå, null, "DAGP", true)
             val hendelse2 = PersonSynkroniseringHendelse(UUIDv7.newUuid(), ident, tidligere, "123", tidligere)
-            val hendelse3 = meldepliktHendelse(dato = tidligere.minusDays(1), status = true)
+            val hendelse3 = meldepliktHendelse(tidspunkt = tidligere.minusDays(1), startTidspunkt = tidligere, status = true)
 
             arbeidssøker {
                 hendelser.addAll(listOf(hendelse1, hendelse2, hendelse3))
@@ -484,28 +484,28 @@ class RettPersonStatusUtilsTest {
     }
 
     private fun meldepliktHendelse(
-        dato: LocalDateTime = LocalDateTime.now(),
-        startDato: LocalDateTime = dato.plusDays(1),
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
+        startTidspunkt: LocalDateTime = tidspunkt.plusDays(1),
         status: Boolean = false,
-    ) = MeldepliktHendelse(UUIDv7.newUuid(), ident, dato, "123", startDato, null, status, true)
+    ) = MeldepliktHendelse(UUIDv7.newUuid(), ident, tidspunkt, "123", startTidspunkt, null, status, true)
 
     private fun dagpengerMeldegruppeHendelse(
-        dato: LocalDateTime = LocalDateTime.now(),
-        startDato: LocalDateTime = dato.plusDays(1),
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
+        startTidspunkt: LocalDateTime = tidspunkt.plusDays(1),
         referanseId: String = "123",
-    ) = DagpengerMeldegruppeHendelse(UUIDv7.newUuid(), ident, dato, referanseId, startDato, null, "DAGP", true)
+    ) = DagpengerMeldegruppeHendelse(UUIDv7.newUuid(), ident, tidspunkt, referanseId, startTidspunkt, null, "DAGP", true)
 
     private fun annenMeldegruppeHendelse(
-        dato: LocalDateTime = LocalDateTime.now(),
-        startDato: LocalDateTime = dato.plusDays(1),
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
+        startTidspunkt: LocalDateTime = tidspunkt.plusDays(1),
         referanseId: String = "123",
-    ) = AnnenMeldegruppeHendelse(UUIDv7.newUuid(), ident, dato, referanseId, startDato, null, "ARBS", true)
+    ) = AnnenMeldegruppeHendelse(UUIDv7.newUuid(), ident, tidspunkt, referanseId, startTidspunkt, null, "ARBS", true)
 
     private fun personSynkroniseringHendelse(
-        dato: LocalDateTime = LocalDateTime.now(),
-        startDato: LocalDateTime = LocalDateTime.now(),
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
+        startTidspunkt: LocalDateTime = LocalDateTime.now(),
         referanseId: String = "123",
-    ) = PersonSynkroniseringHendelse(UUIDv7.newUuid(), ident, dato, referanseId, startDato)
+    ) = PersonSynkroniseringHendelse(UUIDv7.newUuid(), ident, tidspunkt, referanseId, startTidspunkt)
 }
 
 private fun arbeidssøker(
@@ -516,10 +516,10 @@ private fun arbeidssøker(
         .apply {
             arbeidssøkerperioder.add(
                 Arbeidssøkerperiode(
-                    UUIDv7.newUuid(),
-                    ident,
-                    LocalDateTime.now(),
-                    null,
+                    periodeId = UUIDv7.newUuid(),
+                    ident = ident,
+                    startTidspunkt = LocalDateTime.now(),
+                    sluttTidspunkt = null,
                     overtattBekreftelse = overtattBekreftelse,
                 ),
             )

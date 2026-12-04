@@ -206,7 +206,7 @@ class PersonMediatorTest {
             oppdatertPerson.apply {
                 ident shouldBe ident
                 status shouldBe DAGPENGERBRUKER
-                this skalHaSendtStartMeldingFor Periode(søknadHendelse.startDato)
+                this skalHaSendtStartMeldingFor Periode(søknadHendelse.startTidspunkt)
                 personObserver skalHaSendtOvertakelseFor this
             }
         }
@@ -264,7 +264,7 @@ class PersonMediatorTest {
                 }
                 arbeidssøkerperioder.gjeldende?.overtattBekreftelse shouldBe true
                 personObserver skalHaSendtOvertakelseFor this
-                this skalHaSendtStartMeldingFor Periode(vedtakHendelse.startDato, vedtakHendelse.sluttDato)
+                this skalHaSendtStartMeldingFor Periode(vedtakHendelse.startTidspunkt, vedtakHendelse.sluttTidspunkt)
             }
         }
 
@@ -303,7 +303,7 @@ class PersonMediatorTest {
                 }
                 arbeidssøkerperioder.gjeldende?.overtattBekreftelse shouldBe false
                 personObserver skalHaFrasagtAnsvaretFor this
-                this skalHaSendtStoppMeldingFor Periode(vedtakHendelse.startDato, vedtakHendelse.sluttDato)
+                this skalHaSendtStoppMeldingFor Periode(vedtakHendelse.startTidspunkt, vedtakHendelse.sluttTidspunkt)
             }
         }
     }
@@ -352,8 +352,8 @@ class PersonMediatorTest {
             arbeidssøker {}
             søknadService.behandle(søknadHendelse())
             personMediator.behandle(vedtakHendelse(ident))
-            personMediator.behandle(dagpengerMeldegruppeHendelse(startDato = nå))
-            personMediator.behandle(annenMeldegruppeHendelse(startDato = nå))
+            personMediator.behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
+            personMediator.behandle(annenMeldegruppeHendelse(startTidspunkt = nå))
 
             with(personRepository.hentPerson(ident)!!) {
                 this.status shouldBe DAGPENGERBRUKER
@@ -372,7 +372,7 @@ class PersonMediatorTest {
             every { personObserver.overtattArbeidssøkerbekreftelse(any(), periodeId) } answers {
                 person.merkPeriodeSomOvertatt(periodeId)
             }
-            personMediator.behandle(dagpengerMeldegruppeHendelse(startDato = nå))
+            personMediator.behandle(dagpengerMeldegruppeHendelse(startTidspunkt = nå))
 
             with(person) {
                 status shouldBe DAGPENGERBRUKER
@@ -393,7 +393,7 @@ class PersonMediatorTest {
             every { personObserver.frasagtArbeidssøkerbekreftelse(any(), periodeId) } answers {
                 person2.merkPeriodeSomIkkeOvertatt(periodeId)
             }
-            personMediator.behandle(annenMeldegruppeHendelse(startDato = nå.plusDays(1)))
+            personMediator.behandle(annenMeldegruppeHendelse(startTidspunkt = nå.plusDays(1)))
             with(person2) {
                 status shouldBe IKKE_DAGPENGERBRUKER
                 runBlocking {
@@ -436,14 +436,14 @@ class PersonMediatorTest {
                 hendelser.size shouldBe 2
             }
 
-            personMediator.behandle(annenMeldegruppeHendelse(sluttDato = LocalDateTime.now().minusDays(1)))
+            personMediator.behandle(annenMeldegruppeHendelse(sluttTidspunkt = LocalDateTime.now().minusDays(1)))
             with(personRepository.hentPerson(ident)!!) {
                 status shouldBe DAGPENGERBRUKER
                 arbeidssøkerperioder.gjeldende?.overtattBekreftelse shouldBe true
                 hendelser.size shouldBe 2
             }
 
-            personMediator.behandle(dagpengerMeldegruppeHendelse(sluttDato = LocalDateTime.now().minusDays(1)))
+            personMediator.behandle(dagpengerMeldegruppeHendelse(sluttTidspunkt = LocalDateTime.now().minusDays(1)))
             with(personRepository.hentPerson(ident)!!) {
                 status shouldBe DAGPENGERBRUKER
                 hendelser.size shouldBe 2
@@ -673,32 +673,32 @@ class PersonMediatorTest {
     private fun nødbremsHendelse(
         ident: String = this.ident,
         dato: LocalDateTime = nå,
-        startDato: LocalDateTime = nå,
+        startTidspunkt: LocalDateTime = nå,
         referanseId: String = "321",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
-    ) = NødbremsHendelse(korrelasjonsId, ident, dato, startDato, referanseId)
+    ) = NødbremsHendelse(korrelasjonsId, ident, dato, startTidspunkt, referanseId)
 
     private fun IkkeMeldtSegPå21DagerHendelse(
         ident: String = this.ident,
         dato: LocalDateTime = nå,
-        startDato: LocalDateTime = nå,
+        startTidspunkt: LocalDateTime = nå,
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
-    ) = IkkeMeldtSegPå21DagerHendelse(korrelasjonsId, ident, dato, startDato, referanseId)
+    ) = IkkeMeldtSegPå21DagerHendelse(korrelasjonsId, ident, dato, startTidspunkt, referanseId)
 
     private fun søknadHendelse(
         ident: String = this.ident,
         dato: LocalDateTime = nå,
-        startDato: LocalDateTime = nå,
+        startTidspunkt: LocalDateTime = nå,
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
-    ) = SøknadHendelse(korrelasjonsId, ident, dato, startDato, referanseId)
+    ) = SøknadHendelse(korrelasjonsId, ident, dato, startTidspunkt, referanseId)
 
     private fun vedtakHendelse(
         ident: String = this.ident,
         dato: LocalDateTime = nå,
-        startDato: LocalDateTime = nå,
-        sluttDato: LocalDateTime = startDato.plusDays(10),
+        startTidspunkt: LocalDateTime = nå,
+        sluttTidspunkt: LocalDateTime = startTidspunkt.plusDays(10),
         referanseId: String = "456",
         utfall: Boolean = true,
         behandlingskjedeId: String? = "behandlingskjedeId",
@@ -706,60 +706,60 @@ class PersonMediatorTest {
     ) = VedtakHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
-        startDato = startDato,
+        motattTidspunkt = dato,
+        startTidspunkt = startTidspunkt,
         referanseId = referanseId,
-        sluttDato = sluttDato,
+        sluttTidspunkt = sluttTidspunkt,
         utfall = utfall,
         behandlingskjedeId = behandlingskjedeId,
     )
 
     private fun dagpengerMeldegruppeHendelse(
         dato: LocalDateTime = nå,
-        startDato: LocalDateTime = nå,
-        sluttDato: LocalDateTime? = null,
+        startTidspunkt: LocalDateTime = nå,
+        sluttTidspunkt: LocalDateTime? = null,
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = DagpengerMeldegruppeHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
+        motattTidspunkt = dato,
         referanseId = referanseId,
-        startDato = startDato,
-        sluttDato = sluttDato,
+        startTidspunkt = startTidspunkt,
+        sluttTidspunkt = sluttTidspunkt,
         meldegruppeKode = "DAGP",
         harMeldtSeg = true,
     )
 
     private fun annenMeldegruppeHendelse(
         dato: LocalDateTime = nå,
-        startDato: LocalDateTime = nå,
-        sluttDato: LocalDateTime? = null,
+        startTidspunkt: LocalDateTime = nå,
+        sluttTidspunkt: LocalDateTime? = null,
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = AnnenMeldegruppeHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
+        motattTidspunkt = dato,
         referanseId = referanseId,
-        startDato = startDato,
-        sluttDato = sluttDato,
+        startTidspunkt = startTidspunkt,
+        sluttTidspunkt = sluttTidspunkt,
         meldegruppeKode = "ARBS",
         harMeldtSeg = true,
     )
 
     private fun meldepliktHendelse(
         dato: LocalDateTime = nå,
-        sluttDato: LocalDateTime? = null,
+        sluttTidspunkt: LocalDateTime? = null,
         referanseId: String = "123",
         status: Boolean = true,
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = MeldepliktHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
-        startDato = dato,
-        sluttDato = sluttDato,
+        motattTidspunkt = dato,
+        startTidspunkt = dato,
+        sluttTidspunkt = sluttTidspunkt,
         statusMeldeplikt = status,
         referanseId = referanseId,
         harMeldtSeg = true,

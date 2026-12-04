@@ -41,82 +41,89 @@ fun arbeidssøker(
 
 fun dagpengerMeldegruppeHendelse(
     dato: LocalDateTime = nå,
-    startDato: LocalDateTime = nå,
-    sluttDato: LocalDateTime? = null,
+    startTidspunkt: LocalDateTime = nå,
+    sluttTidspunkt: LocalDateTime? = null,
     referanseId: String = "123",
     korrelasjonsId: UUID = UUID.randomUUID(),
-) = DagpengerMeldegruppeHendelse(korrelasjonsId, ident, dato, referanseId, startDato, sluttDato, "DAGP", true)
+) = DagpengerMeldegruppeHendelse(korrelasjonsId, ident, dato, referanseId, startTidspunkt, sluttTidspunkt, "DAGP", true)
 
 fun annenMeldegruppeHendelse(
     dato: LocalDateTime = nå,
-    startDato: LocalDateTime = nå,
-    sluttDato: LocalDateTime? = null,
+    startTidspunkt: LocalDateTime = nå,
+    sluttTidspunkt: LocalDateTime? = null,
     referanseId: String = "123",
     korrelasjonsId: UUID = UUID.randomUUID(),
-) = AnnenMeldegruppeHendelse(korrelasjonsId, ident, dato, referanseId, startDato, sluttDato, "ARBS", true)
+) = AnnenMeldegruppeHendelse(korrelasjonsId, ident, dato, referanseId, startTidspunkt, sluttTidspunkt, "ARBS", true)
 
 fun meldepliktHendelse(
     dato: LocalDateTime = nå,
-    startDato: LocalDateTime = nå,
-    sluttDato: LocalDateTime? = null,
+    startTidspunkt: LocalDateTime = nå,
+    sluttTidspunkt: LocalDateTime? = null,
     status: Boolean = false,
     korrelasjonsId: UUID = UUID.randomUUID(),
-) = MeldepliktHendelse(korrelasjonsId, ident, dato, "123", startDato, sluttDato, status, true)
+) = MeldepliktHendelse(korrelasjonsId, ident, dato, "123", startTidspunkt, sluttTidspunkt, status, true)
 
 fun startetArbeidssøkerperiodeHendelse(
     periodeId: UUID = UUID.randomUUID(),
     ident: String = "12345678901",
-    startet: LocalDateTime = tidligere,
+    startTidspunkt: LocalDateTime = tidligere,
     korrelasjonsId: UUID = UUID.randomUUID(),
-) = StartetArbeidssøkerperiodeHendelse(korrelasjonsId, periodeId, ident, nå, startet)
+    arbeidssøkerperioder: List<Arbeidssøkerperiode> = emptyList(),
+) = StartetArbeidssøkerperiodeHendelse(korrelasjonsId, periodeId, ident, nå, startTidspunkt, arbeidssøkerperioder)
 
-fun avsluttetArbeidssøkerperiodeHendelse() = AvsluttetArbeidssøkerperiodeHendelse(UUID.randomUUID(), periodeId, ident, tidligere, nå, nå)
+fun avsluttetArbeidssøkerperiodeHendelse(
+    periodeId: UUID = UUID.randomUUID(),
+    ident: String = "12345678901",
+    startTidspunkt: LocalDateTime = tidligere,
+    sluttTidspunkt: LocalDateTime = nå,
+    korrelasjonsId: UUID = UUID.randomUUID(),
+) = AvsluttetArbeidssøkerperiodeHendelse(korrelasjonsId, periodeId, ident, startTidspunkt, sluttTidspunkt, nå)
 
 fun vedtakHendelse(
     dato: LocalDateTime = nå,
-    startDato: LocalDateTime,
-    sluttDato: LocalDateTime?,
+    startTidspunkt: LocalDateTime,
+    sluttTidspunkt: LocalDateTime?,
     referanseId: String = "vedtak-123",
     utfall: Boolean = true,
     korrelasjonsId: UUID = UUID.randomUUID(),
 ) = VedtakHendelse(
     korrelasjonsId = korrelasjonsId,
     ident = ident,
-    dato = dato,
-    startDato = startDato,
+    motattTidspunkt = dato,
+    startTidspunkt = startTidspunkt,
     referanseId = referanseId,
-    sluttDato = sluttDato,
+    sluttTidspunkt = sluttTidspunkt,
     utfall = utfall,
     behandlingskjedeId = null,
 )
 
 fun vedtakHendelseMedFremtidigStans(
     dato: LocalDateTime = nå,
-    startDato: LocalDateTime,
-    sluttDato: LocalDateTime,
+    startTidspunkt: LocalDateTime,
+    sluttTidspunkt: LocalDateTime,
     referanseId: String = "vedtak-123",
     utfall: Boolean = true,
     korrelasjonsId: UUID = UUID.randomUUID(),
 ) = VedtakHendelse.medFremtidigStans(
     korrelasjonsId = korrelasjonsId,
     ident = ident,
-    dato = dato,
-    startDato = startDato,
+    tidspunkt = dato,
+    startTidspunkt = startTidspunkt,
     referanseId = referanseId,
-    sluttDato = sluttDato,
+    sluttTidspunkt = sluttTidspunkt,
     utfall = utfall,
     behandlingskjedeId = null,
 )
 
 fun søknadHendelse(
     dato: LocalDateTime = nå,
-    startDato: LocalDateTime = nå,
+    startTidspunkt: LocalDateTime = nå,
     referanseId: String = UUID.randomUUID().toString(),
     korrelasjonsId: UUID = UUID.randomUUID(),
 ) = SøknadHendelse(
     korrelasjonsId = korrelasjonsId,
     ident = ident,
-    dato = dato,
-    startDato = startDato,
+    motattTidspunkt = dato,
+    startTidspunkt = startTidspunkt,
     referanseId = referanseId,
 )

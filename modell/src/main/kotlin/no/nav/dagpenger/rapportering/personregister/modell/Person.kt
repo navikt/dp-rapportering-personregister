@@ -159,7 +159,7 @@ fun Person.leggTilNyArbeidssøkerperiode(hendelse: StartetArbeidssøkerperiodeHe
         Arbeidssøkerperiode(
             hendelse.periodeId,
             ident,
-            hendelse.startDato,
+            hendelse.startTidspunkt,
             null,
             overtattBekreftelse = null,
         ),
@@ -171,8 +171,8 @@ fun Person.leggTilNyArbeidssøkerperiode(hendelse: AvsluttetArbeidssøkerperiode
         Arbeidssøkerperiode(
             hendelse.periodeId,
             ident,
-            hendelse.startDato,
-            hendelse.sluttDato,
+            hendelse.startTidspunkt,
+            hendelse.sluttTidspunkt,
             overtattBekreftelse = false,
         ),
     )

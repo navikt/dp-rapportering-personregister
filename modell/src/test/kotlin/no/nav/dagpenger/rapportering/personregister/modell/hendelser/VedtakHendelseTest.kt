@@ -30,8 +30,8 @@ class VedtakHendelseTest {
             behandle(
                 vedtakHendelse(
                     utfall = true,
-                    startDato = nå,
-                    sluttDato = null,
+                    startTidspunkt = nå,
+                    sluttTidspunkt = null,
                 ),
             )
 
@@ -40,10 +40,10 @@ class VedtakHendelseTest {
         }
 
     @Test
-    fun `hendelse med utfall true og uten sluttDato setter harRettTilDp til true`() =
+    fun `hendelse med utfall true og uten sluttTidspunkt setter harRettTilDp til true`() =
         testPerson {
             setHarRettTilDp(false)
-            behandle(vedtakHendelse(utfall = true, startDato = nå, sluttDato = null))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = nå, sluttTidspunkt = null))
 
             harRettTilDp shouldBe true
         }
@@ -55,8 +55,8 @@ class VedtakHendelseTest {
             behandle(
                 vedtakHendelse(
                     utfall = true,
-                    startDato = nå,
-                    sluttDato = null,
+                    startTidspunkt = nå,
+                    sluttTidspunkt = null,
                 ),
             )
 
@@ -70,8 +70,8 @@ class VedtakHendelseTest {
             behandle(
                 vedtakHendelse(
                     utfall = false,
-                    startDato = nå,
-                    sluttDato = null,
+                    startTidspunkt = nå,
+                    sluttTidspunkt = null,
                 ),
             )
 
@@ -79,9 +79,9 @@ class VedtakHendelseTest {
         }
 
     @Test
-    fun `hendelse med utfall true og sluttDato i fortid setter harRettTilDp til false`() =
+    fun `hendelse med utfall true og sluttTidspunkt i fortid setter harRettTilDp til false`() =
         testPerson {
-            behandle(vedtakHendelse(utfall = true, startDato = fortid, sluttDato = fortid))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = fortid, sluttTidspunkt = fortid))
 
             harRettTilDp shouldBe false
         }
@@ -94,7 +94,7 @@ class VedtakHendelseTest {
         testPerson {
             addObserver(observer)
             setAnsvarligSystem(AnsvarligSystem.DP)
-            behandle(vedtakHendelse(utfall = true, startDato = nå, sluttDato = null, korrelasjonsId = korrelasjonsId))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = nå, sluttTidspunkt = null, korrelasjonsId = korrelasjonsId))
 
             verify(exactly = 1) {
                 observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), korrelasjonsId)
@@ -109,7 +109,7 @@ class VedtakHendelseTest {
 
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelse(utfall = true, startDato = nå, sluttDato = null, korrelasjonsId = korrelasjonsId))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = nå, sluttTidspunkt = null, korrelasjonsId = korrelasjonsId))
             verify(exactly = 1) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), korrelasjonsId) }
         }
     }
@@ -119,31 +119,31 @@ class VedtakHendelseTest {
         val observer = mockk<PersonObserver>(relaxed = true)
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelse(utfall = false, startDato = nå, sluttDato = null))
+            behandle(vedtakHendelse(utfall = false, startTidspunkt = nå, sluttTidspunkt = null))
 
             verify(exactly = 0) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), any()) }
         }
     }
 
     @Test
-    fun `hendelse som gjelder fremtidig stans sender ikke startmelding når sluttDato er i fremtid og utfall er true`() {
+    fun `hendelse som gjelder fremtidig stans sender ikke startmelding når sluttTidspunkt er i fremtid og utfall er true`() {
         val observer = mockk<PersonObserver>(relaxed = true)
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelseMedFremtidigStans(utfall = true, startDato = nå, sluttDato = fremtid))
+            behandle(vedtakHendelseMedFremtidigStans(utfall = true, startTidspunkt = nå, sluttTidspunkt = fremtid))
 
             verify(exactly = 0) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), any()) }
         }
     }
 
     @Test
-    fun `hendelse med utfall true og sluttDato i fortid sender startmelding og stoppmelding når hendelsen ikke gjelder fremtidig stans`() {
+    fun `hendelse med utfall true og sluttTidspunkt i fortid sender startmelding og stoppmelding når det ikke gjelder fremtidig stans`() {
         val korrelasjonsId = UUID.randomUUID()
         val observer = mockk<PersonObserver>(relaxed = true)
 
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelse(utfall = true, startDato = fortid, sluttDato = fortid, korrelasjonsId = korrelasjonsId))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = fortid, sluttTidspunkt = fortid, korrelasjonsId = korrelasjonsId))
 
             verify(exactly = 1) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), korrelasjonsId) }
             verify(exactly = 1) {
@@ -159,13 +159,13 @@ class VedtakHendelseTest {
     }
 
     @Test
-    fun `hendelse med utfall true og sluttDato i dag sender kun startmelding når hendelsen ikke gjelder fremtidig stans`() {
+    fun `hendelse med utfall true og sluttTidspunkt i dag sender kun startmelding når hendelsen ikke gjelder fremtidig stans`() {
         val korrelasjonsId = UUID.randomUUID()
         val observer = mockk<PersonObserver>(relaxed = true)
 
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelse(utfall = true, startDato = nå, sluttDato = nå, korrelasjonsId = korrelasjonsId))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = nå, sluttTidspunkt = nå, korrelasjonsId = korrelasjonsId))
 
             verify(exactly = 1) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), korrelasjonsId) }
             verify(exactly = 0) { observer.sendStoppMeldingTilMeldekortregister(any(), any(), any(), any(), any()) }
@@ -173,11 +173,11 @@ class VedtakHendelseTest {
     }
 
     @Test
-    fun `hendelse med utfall true og sluttDato i dag sender ingen melding når hendelsen gjelder fremtidig stans`() {
+    fun `hendelse med utfall true og sluttTidspunkt i dag sender ingen melding når hendelsen gjelder fremtidig stans`() {
         val observer = mockk<PersonObserver>(relaxed = true)
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelseMedFremtidigStans(utfall = true, startDato = nå, sluttDato = nå))
+            behandle(vedtakHendelseMedFremtidigStans(utfall = true, startTidspunkt = nå, sluttTidspunkt = nå))
 
             verify(exactly = 0) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), any()) }
             verify(exactly = 0) { observer.sendStoppMeldingTilMeldekortregister(any(), any(), any(), any(), any()) }
@@ -185,13 +185,13 @@ class VedtakHendelseTest {
     }
 
     @Test
-    fun `hendelse med utfall true og sluttDato i fremtid sender kun startmelding, ikke stoppmelding`() {
+    fun `hendelse med utfall true og sluttTidspunkt i fremtid sender kun startmelding, ikke stoppmelding`() {
         val korrelasjonsId = UUID.randomUUID()
         val observer = mockk<PersonObserver>(relaxed = true)
 
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelse(utfall = true, startDato = nå, sluttDato = fremtid, korrelasjonsId = korrelasjonsId))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = nå, sluttTidspunkt = fremtid, korrelasjonsId = korrelasjonsId))
 
             verify(exactly = 1) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), korrelasjonsId) }
             verify(exactly = 0) { observer.sendStoppMeldingTilMeldekortregister(any(), any(), any(), any(), any()) }
@@ -199,13 +199,13 @@ class VedtakHendelseTest {
     }
 
     @Test
-    fun `hendelse med utfall true og ingen sluttDato sender kun startmelding, ikke stoppmelding`() {
+    fun `hendelse med utfall true og ingen sluttTidspunkt sender kun startmelding, ikke stoppmelding`() {
         val korrelasjonsId = UUID.randomUUID()
         val observer = mockk<PersonObserver>(relaxed = true)
 
         testPerson {
             addObserver(observer)
-            behandle(vedtakHendelse(utfall = true, startDato = nå, sluttDato = null, korrelasjonsId = korrelasjonsId))
+            behandle(vedtakHendelse(utfall = true, startTidspunkt = nå, sluttTidspunkt = null, korrelasjonsId = korrelasjonsId))
 
             verify(exactly = 1) { observer.sendStartMeldingTilMeldekortregister(any(), any(), any(), korrelasjonsId) }
             verify(exactly = 0) { observer.sendStoppMeldingTilMeldekortregister(any(), any(), any(), any(), any()) }
@@ -220,7 +220,7 @@ class VedtakHendelseTest {
         testPerson {
             addObserver(observer)
             setAnsvarligSystem(AnsvarligSystem.DP)
-            behandle(vedtakHendelse(utfall = false, startDato = nå, sluttDato = null, korrelasjonsId = korrelasjonsId))
+            behandle(vedtakHendelse(utfall = false, startTidspunkt = nå, sluttTidspunkt = null, korrelasjonsId = korrelasjonsId))
 
             verify(exactly = 1) {
                 observer.sendStoppMeldingTilMeldekortregister(
@@ -236,14 +236,14 @@ class VedtakHendelseTest {
 
     @Test
     fun `erFremtidigStansHendelse returnerer true for hendelse laget med medFremtidigStopp`() {
-        val hendelse = vedtakHendelseMedFremtidigStans(utfall = true, startDato = nå, sluttDato = fremtid)
+        val hendelse = vedtakHendelseMedFremtidigStans(utfall = true, startTidspunkt = nå, sluttTidspunkt = fremtid)
 
         hendelse.erFremtidigStansHendelse() shouldBe true
     }
 
     @Test
     fun `erFremtidigStansHendelse returnerer false for vanlig VedtakHendelse`() {
-        val hendelse = vedtakHendelse(utfall = true, startDato = nå, sluttDato = null)
+        val hendelse = vedtakHendelse(utfall = true, startTidspunkt = nå, sluttTidspunkt = null)
 
         hendelse.erFremtidigStansHendelse() shouldBe false
     }
@@ -277,8 +277,8 @@ class VedtakHendelseTest {
         person.behandle(
             vedtakHendelse(
                 utfall = true,
-                startDato = nå,
-                sluttDato = null,
+                startTidspunkt = nå,
+                sluttTidspunkt = null,
                 korrelasjonsId = korrelasjonsId,
             ),
         )
@@ -316,8 +316,8 @@ class VedtakHendelseTest {
         person.behandle(
             vedtakHendelse(
                 utfall = false,
-                startDato = nå,
-                sluttDato = null,
+                startTidspunkt = nå,
+                sluttTidspunkt = null,
                 korrelasjonsId = korrelasjonsId,
             ),
         )
@@ -345,8 +345,8 @@ class VedtakHendelseTest {
         person.behandle(
             vedtakHendelse(
                 utfall = false,
-                startDato = nå,
-                sluttDato = null,
+                startTidspunkt = nå,
+                sluttTidspunkt = null,
                 korrelasjonsId = korrelasjonsId,
             ),
         )

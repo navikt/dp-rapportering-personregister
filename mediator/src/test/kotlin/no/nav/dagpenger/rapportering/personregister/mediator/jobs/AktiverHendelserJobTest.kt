@@ -119,7 +119,7 @@ class AktiverHendelserJobTest : ApiTestSetup() {
                             korrelasjonsId = UUIDv7.newUuid(),
                             periodeId = UUIDv7.newUuid(),
                             ident = ident1,
-                            startDato = nå.minusDays(1),
+                            startTidspunkt = nå.minusDays(1),
                         ),
                     )
                 }
@@ -130,7 +130,7 @@ class AktiverHendelserJobTest : ApiTestSetup() {
                             korrelasjonsId = UUIDv7.newUuid(),
                             periodeId = UUIDv7.newUuid(),
                             ident = ident2,
-                            startDato = nå.minusDays(1),
+                            startTidspunkt = nå.minusDays(1),
                         ),
                     )
                 }
@@ -140,9 +140,9 @@ class AktiverHendelserJobTest : ApiTestSetup() {
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident1,
                     referanseId = "123",
-                    dato = nå.minusDays(2),
-                    startDato = nå,
-                    sluttDato = null,
+                    motattTidspunkt = nå.minusDays(2),
+                    startTidspunkt = nå,
+                    sluttTidspunkt = null,
                     statusMeldeplikt = true,
                     harMeldtSeg = true,
                 )
@@ -151,9 +151,9 @@ class AktiverHendelserJobTest : ApiTestSetup() {
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident1,
                     referanseId = "321",
-                    dato = nå.minusDays(1),
-                    startDato = nå,
-                    sluttDato = null,
+                    motattTidspunkt = nå.minusDays(1),
+                    startTidspunkt = nå,
+                    sluttTidspunkt = null,
                     meldegruppeKode = "DAGP",
                     harMeldtSeg = false,
                 )
@@ -163,9 +163,9 @@ class AktiverHendelserJobTest : ApiTestSetup() {
                     korrelasjonsId = UUIDv7.newUuid(),
                     ident = ident2,
                     referanseId = "322",
-                    dato = nå.minusDays(1),
-                    startDato = nå,
-                    sluttDato = null,
+                    motattTidspunkt = nå.minusDays(1),
+                    startTidspunkt = nå,
+                    sluttTidspunkt = null,
                     meldegruppeKode = "DAGP",
                     harMeldtSeg = true,
                 )
@@ -296,7 +296,7 @@ class AktiverHendelserJobTest : ApiTestSetup() {
             VedtakHendelse(
                 korrelasjonsId = UUIDv7.newUuid(),
                 ident = ident1,
-                startDato = nå.minusDays(2),
+                startTidspunkt = nå.minusDays(2),
                 referanseId = "behandlet-1",
                 utfall = true,
                 behandlingskjedeId = null,
@@ -305,7 +305,7 @@ class AktiverHendelserJobTest : ApiTestSetup() {
             VedtakHendelse(
                 korrelasjonsId = UUIDv7.newUuid(),
                 ident = ident1,
-                startDato = nå.minusDays(1),
+                startTidspunkt = nå.minusDays(1),
                 referanseId = "feiler-2",
                 utfall = true,
                 behandlingskjedeId = null,
@@ -314,7 +314,7 @@ class AktiverHendelserJobTest : ApiTestSetup() {
             VedtakHendelse(
                 korrelasjonsId = UUIDv7.newUuid(),
                 ident = ident1,
-                startDato = nå,
+                startTidspunkt = nå,
                 referanseId = "ikke-behandlet-3",
                 utfall = true,
                 behandlingskjedeId = null,
@@ -365,7 +365,7 @@ class AktiverHendelserJobTest : ApiTestSetup() {
             VedtakHendelse(
                 korrelasjonsId = UUIDv7.newUuid(),
                 ident = ident1,
-                startDato = nå.minusDays(1),
+                startTidspunkt = nå.minusDays(1),
                 referanseId = "ident1-feiler-1",
                 utfall = true,
                 behandlingskjedeId = null,
@@ -375,9 +375,9 @@ class AktiverHendelserJobTest : ApiTestSetup() {
                 korrelasjonsId = UUIDv7.newUuid(),
                 ident = ident2,
                 referanseId = "ident2-behandles-1",
-                dato = nå.minusDays(1),
-                startDato = nå,
-                sluttDato = null,
+                motattTidspunkt = nå.minusDays(1),
+                startTidspunkt = nå,
+                sluttTidspunkt = null,
                 meldegruppeKode = "DAGP",
                 harMeldtSeg = true,
             )
@@ -441,7 +441,7 @@ class AktiverHendelserJobTest : ApiTestSetup() {
             VedtakHendelse(
                 korrelasjonsId = UUIDv7.newUuid(),
                 ident = ident1,
-                startDato = LocalDateTime.now().minusDays(1),
+                startTidspunkt = LocalDateTime.now().minusDays(1),
                 referanseId = "mangler-person-1",
                 utfall = true,
                 behandlingskjedeId = null,

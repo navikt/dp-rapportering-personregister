@@ -115,10 +115,10 @@ internal class AktiverHendelserJob(
 
                             is VedtakHendelse -> {
                                 logger.info {
-                                    "Behandler vedtakshendelse med referanseId=${hendelse.referanseId}, startDato=${hendelse.startDato}, sluttDato=${hendelse.sluttDato}, utfall=${hendelse.utfall}"
+                                    "Behandler vedtakshendelse med referanseId=${hendelse.referanseId}, startTidspunkt=${hendelse.startTidspunkt}, sluttTidspunkt=${hendelse.sluttTidspunkt}, utfall=${hendelse.utfall}"
                                 }
                                 sikkerLogg.info {
-                                    "Behandler vedtakshendelse med referanseId=${hendelse.referanseId}, startDato=${hendelse.startDato}, sluttDato=${hendelse.sluttDato}, utfall=${hendelse.utfall}, ident=${hendelse.ident}"
+                                    "Behandler vedtakshendelse med referanseId=${hendelse.referanseId}, startTidspunkt=${hendelse.startTidspunkt}, sluttTidspunkt=${hendelse.sluttTidspunkt}, utfall=${hendelse.utfall}, ident=${hendelse.ident}"
                                 }
                                 personMediator.behandle(hendelse)
                             }

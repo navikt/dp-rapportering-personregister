@@ -70,9 +70,9 @@ class PersonRepositoryInMemory : PersonRepository {
     override fun hentHendelserSomSkalAktiveres(): List<Hendelse> =
         fremtidigeHendelser.filter {
             when (it) {
-                is MeldepliktHendelse -> it.startDato.erIFortid()
-                is DagpengerMeldegruppeHendelse -> it.startDato.erIFortid()
-                is AnnenMeldegruppeHendelse -> it.startDato.erIFortid()
+                is MeldepliktHendelse -> it.startTidspunkt.erIFortid()
+                is DagpengerMeldegruppeHendelse -> it.startTidspunkt.erIFortid()
+                is AnnenMeldegruppeHendelse -> it.startTidspunkt.erIFortid()
                 else -> false
             }
         }

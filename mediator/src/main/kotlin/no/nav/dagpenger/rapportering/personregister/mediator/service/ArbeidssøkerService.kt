@@ -30,17 +30,17 @@ class ArbeidssøkerService(
         arbeidssøkerConnector.hentArbeidssøkerperioder(ident).map {
             Arbeidssøkerperiode(
                 periodeId = it.periodeId,
-                startet =
+                startTidspunkt =
                     it.startet
                         .atZoneSameInstant(ZONE_ID)
                         .toLocalDateTime(),
-                avsluttet =
+                sluttTidspunkt =
                     it.avsluttet
                         ?.atZoneSameInstant(ZONE_ID)
                         ?.toLocalDateTime(),
                 ident = ident,
                 overtattBekreftelse = null,
-                sisteBekreftelse =
+                sisteBekreftelsestidspunkt =
                     it.hendelser
                         .filter { it.type == "BEKREFTELSE_V1" }
                         .maxOfOrNull { hendelse ->
@@ -99,7 +99,7 @@ class ArbeidssøkerService(
     }
 
     private fun Arbeidssøkerperiode.hentAvregistrertTidspunkt(): LocalDateTime =
-        avsluttet ?: throw IllegalArgumentException(
+        sluttTidspunkt ?: throw IllegalArgumentException(
             "Periode $periodeId er ikke avsluttet og kan ikke publiseres",
         )
 

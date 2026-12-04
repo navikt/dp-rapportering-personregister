@@ -40,7 +40,7 @@ class SøknadServiceTest {
         )
 
     private val ident = "12345678901"
-    private val dato = LocalDateTime.now()
+    private val tidspunkt = LocalDateTime.now()
 
     @BeforeEach
     fun setup() {
@@ -76,7 +76,7 @@ class SøknadServiceTest {
         verify(exactly = 1) {
             personObserver.sendStartMeldingTilMeldekortregister(
                 person,
-                søknadHendelse.startDato,
+                søknadHendelse.startTidspunkt,
                 null,
                 any(),
             )
@@ -115,7 +115,7 @@ class SøknadServiceTest {
     @Test
     fun `hentSøknadInnsendtTidspunkt returnerer dato fra SøknadHendelse hvis personen eksisterer og søknaden eksisterer på personen`() {
         val person = lagPerson(DP)
-        val søknadHendelse = lagSøknadHendelse().copy(startDato = LocalDateTime.now().minusDays(1))
+        val søknadHendelse = lagSøknadHendelse().copy(startTidspunkt = LocalDateTime.now().minusDays(1))
         person.hendelser.addAll(
             listOf(
                 lagSøknadHendelse(),
@@ -129,7 +129,7 @@ class SøknadServiceTest {
         søknadService.hentSøknadInnsendtTidspunkt(
             ident,
             søknadHendelse.referanseId.toUUID(),
-        ) shouldBe søknadHendelse.startDato
+        ) shouldBe søknadHendelse.startTidspunkt
     }
 
     @Test
@@ -160,8 +160,8 @@ class SøknadServiceTest {
         SøknadHendelse(
             korrelasjonsId = newUuid(),
             ident = ident,
-            dato = dato,
-            startDato = dato,
+            motattTidspunkt = tidspunkt,
+            startTidspunkt = tidspunkt,
             referanseId = newUuid().toString(),
         )
 
@@ -169,7 +169,7 @@ class SøknadServiceTest {
         VedtakHendelse(
             korrelasjonsId = newUuid(),
             ident = ident,
-            startDato = dato,
+            startTidspunkt = tidspunkt,
             referanseId = newUuid().toString(),
             utfall = true,
             behandlingskjedeId = null,
@@ -187,8 +187,8 @@ class SøknadServiceTest {
             Arbeidssøkerperiode(
                 periodeId = randomUUID(),
                 ident = ident,
-                startet = dato.minusDays(1),
-                avsluttet = null,
+                startTidspunkt = tidspunkt.minusDays(1),
+                sluttTidspunkt = null,
                 overtattBekreftelse = null,
             ),
         )

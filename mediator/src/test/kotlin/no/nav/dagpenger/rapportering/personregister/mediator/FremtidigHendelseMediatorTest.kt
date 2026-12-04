@@ -22,54 +22,54 @@ class FremtidigHendelseMediatorTest {
     fun `kan motta fremtidige hendelser`() {
         every { personRepository.finnesPerson(ident) } returns true
 
-        val fremtidigDato = LocalDateTime.now().plusDays(1)
-        fremtidigHendelseMediator.behandle(dagpengerMeldegruppeHendelse(fremtidigDato))
-        fremtidigHendelseMediator.behandle(annenMeldegruppeHendelse(fremtidigDato))
-        fremtidigHendelseMediator.behandle(meldepliktHendelse(fremtidigDato))
+        val fremtidigTidspunkt = LocalDateTime.now().plusDays(1)
+        fremtidigHendelseMediator.behandle(dagpengerMeldegruppeHendelse(fremtidigTidspunkt))
+        fremtidigHendelseMediator.behandle(annenMeldegruppeHendelse(fremtidigTidspunkt))
+        fremtidigHendelseMediator.behandle(meldepliktHendelse(fremtidigTidspunkt))
 
         verify(exactly = 3) { personRepository.lagreFremtidigHendelse(any()) }
     }
 
     private fun dagpengerMeldegruppeHendelse(
-        dato: LocalDateTime = LocalDateTime.now(),
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = DagpengerMeldegruppeHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
+        motattTidspunkt = tidspunkt,
         referanseId = referanseId,
-        startDato = dato,
-        sluttDato = null,
+        startTidspunkt = tidspunkt,
+        sluttTidspunkt = null,
         meldegruppeKode = "DAGP",
         harMeldtSeg = false,
     )
 
     private fun annenMeldegruppeHendelse(
-        dato: LocalDateTime = LocalDateTime.now(),
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = AnnenMeldegruppeHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
+        motattTidspunkt = tidspunkt,
         referanseId = referanseId,
-        startDato = dato,
-        sluttDato = null,
+        startTidspunkt = tidspunkt,
+        sluttTidspunkt = null,
         meldegruppeKode = "ARBS",
         harMeldtSeg = false,
     )
 
     private fun meldepliktHendelse(
-        dato: LocalDateTime = LocalDateTime.now(),
+        tidspunkt: LocalDateTime = LocalDateTime.now(),
         referanseId: String = "123",
         korrelasjonsId: UUID = UUIDv7.newUuid(),
     ) = MeldepliktHendelse(
         korrelasjonsId = korrelasjonsId,
         ident = ident,
-        dato = dato,
-        startDato = dato,
-        sluttDato = null,
+        motattTidspunkt = tidspunkt,
+        startTidspunkt = tidspunkt,
+        sluttTidspunkt = null,
         statusMeldeplikt = true,
         referanseId = referanseId,
         harMeldtSeg = false,
