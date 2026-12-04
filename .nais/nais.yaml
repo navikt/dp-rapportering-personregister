@@ -57,6 +57,10 @@ spec:
         diskAutoresize: true
         tier: {{gcp.sql.tier}}
         pointInTimeRecovery: true
+        autoBackupHour: 2
+        maintenance:
+          day: 4
+          hour: 4
         databases:
           - name: dp-rapportering-personregister
             envVarPrefix: DB
