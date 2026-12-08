@@ -1,6 +1,7 @@
 package no.nav.dagpenger.rapportering.personregister.mediator.api
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import io.ktor.http.HttpStatusCode.Companion.NoContent
 import io.ktor.http.HttpStatusCode.Companion.OK
 import io.ktor.server.application.Application
 import io.ktor.server.auth.authenticate
@@ -16,6 +17,7 @@ import no.nav.dagpenger.rapportering.personregister.mediator.service.Arbeidssøk
 import no.nav.dagpenger.rapportering.personregister.mediator.service.PersonService
 import no.nav.dagpenger.rapportering.personregister.mediator.service.SøknadService
 import no.nav.dagpenger.rapportering.personregister.mediator.utils.validerIdent
+import no.nav.dagpenger.rapportering.personregister.modell.overtattBekreftelse
 import java.net.URI
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -66,6 +68,26 @@ internal fun Application.personApi(
                             )
                         }
                         ?: throw PersonNotFoundException()
+                }
+            }
+
+            route("/erBekreftelseOvertatt") {
+                post {
+                    logger.info { "POST /erBekreftelseOvertatt" }
+
+                    val ident = call.receive<IdentBody>().ident
+                    validerIdent(ident)
+
+                    val person = personService.hentPerson(ident)
+
+                    if (person != null) {
+                        call.respond(
+                            OK,
+                            person.overtattBekreftelse,
+                        )
+                    } else {
+                        call.respond(NoContent)
+                    }
                 }
             }
 

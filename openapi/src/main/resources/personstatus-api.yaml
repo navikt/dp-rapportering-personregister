@@ -26,7 +26,7 @@ paths:
       description: Hent personstatus for en dagpengebruker
       operationId: get-personstatus
       security:
-        - tokenX: []
+        - tokenX: [ ]
 
   /hentPersonId:
     post:
@@ -43,13 +43,13 @@ paths:
       description: Hent ID til en person basert på ident
       operationId: post-hentPersonId
       requestBody:
-          required: true
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/IdentBody'
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentBody'
       security:
-        - azureAd: []
+        - azureAd: [ ]
 
   /hentIdent:
     post:
@@ -72,54 +72,77 @@ paths:
             schema:
               $ref: '#/components/schemas/PersonIdBody'
       security:
-        - azureAd: []
+        - azureAd: [ ]
+
+  /erBekreftelseOvertatt:
+    post:
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: boolean
+        204:
+          description: Hvis bruker med oppgitt ident ikke eksisterer
+      summary: Er bekreftelse overtatt
+      description: Sjekk om bekreftelse er overtatt basert på ident
+      operationId: post-erbekreftelseovertatt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentBody'
+      security:
+        - azureAd: [ ]
 
   /api/person/søknad/innsendt-tidspunkt:
-      post:
-          responses:
-              200:
-                  description: OK
-                  content:
-                      application/json:
-                          schema:
-                              $ref: '#/components/schemas/PersonSoknadInnsendtTidspunktResponse'
-              400:
-                  description: Identen validerer ikke
-              404:
-                  description: Hvis bruker med oppgitt ident ikke eksisterer eller hvis oppgitt søknad ikke eksisterer
-          summary: Henter tidspunkt for innsending av en gitt søknad som tilhører en gitt person
-          operationId: post-person-søknad-innsendt-tidspunkt
-          requestBody:
-              required: true
-              content:
-                  application/json:
-                      schema:
-                          $ref: '#/components/schemas/PersonSoknadInnsendtTidspunktRequest'
-          security:
-              -   azureAd: [ ]
+    post:
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PersonSoknadInnsendtTidspunktResponse'
+        400:
+          description: Identen validerer ikke
+        404:
+          description: Hvis bruker med oppgitt ident ikke eksisterer eller hvis oppgitt søknad ikke eksisterer
+      summary: Henter tidspunkt for innsending av en gitt søknad som tilhører en gitt person
+      operationId: post-person-søknad-innsendt-tidspunkt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonSoknadInnsendtTidspunktRequest'
+      security:
+        - azureAd: [ ]
 
   /api/person/{personId}/meldedato:
-      get:
-          responses:
-              200:
-                  description: OK
-                  content:
-                      application/json:
-                        schema:
-                          $ref: '#/components/schemas/MeldedatoResponse'
-              404:
-                  description: Hvis bruker med oppgitt personId ikke eksisterer
-          summary: Henter meldedato for en gitt person
-          operationId: get-person-meldedato
-          parameters:
-              - in: path
-                name: personId
-                schema:
-                    type: integer
-                required: true
-                description: personId til personen du vil hente meldedato for
-          security:
-              -   azureAd: [ ]
+    get:
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeldedatoResponse'
+        404:
+          description: Hvis bruker med oppgitt personId ikke eksisterer
+      summary: Henter meldedato for en gitt person
+      operationId: get-person-meldedato
+      parameters:
+        - in: path
+          name: personId
+          schema:
+            type: integer
+          required: true
+          description: personId til personen du vil hente meldedato for
+      security:
+        - azureAd: [ ]
 
   /arbeidssokerperioder/{personId}:
     get:
@@ -145,8 +168,7 @@ paths:
           required: true
           description: personId til personen du vil hente arbeidssøkerperioder for
       security:
-        - azureAd: []
-
+        - azureAd: [ ]
 
 components:
   schemas:
@@ -165,32 +187,32 @@ components:
         personId:
           type: integer
     PersonSoknadInnsendtTidspunktRequest:
-        required:
-            - ident
-            - søknadId
-        type: object
-        properties:
-            ident:
-                type: string
-            søknadId:
-                type: string
-                format: uuid
+      required:
+        - ident
+        - søknadId
+      type: object
+      properties:
+        ident:
+          type: string
+        søknadId:
+          type: string
+          format: uuid
     PersonSoknadInnsendtTidspunktResponse:
-        required:
-            - innsendtTidspunkt
-        type: object
-        properties:
-            innsendtTidspunkt:
-                type: string
-                format: date-time
+      required:
+        - innsendtTidspunkt
+      type: object
+      properties:
+        innsendtTidspunkt:
+          type: string
+          format: date-time
     MeldedatoResponse:
-        required:
-            - meldedato
-        type: object
-        properties:
-            meldedato:
-                type: string
-                format: date
+      required:
+        - meldedato
+      type: object
+      properties:
+        meldedato:
+          type: string
+          format: date
     PersonStatus:
       required:
         - ident
