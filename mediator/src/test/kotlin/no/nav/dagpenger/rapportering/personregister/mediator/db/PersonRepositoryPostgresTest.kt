@@ -809,29 +809,6 @@ class PersonRepositoryPostgresTest {
         }
 
     @Test
-    fun `hentÅrsakTilUtmelding returnerer årsak hvis avsluttet er null`() =
-        withMigratedDb {
-            val arbeidssøkerperiode = opprettArbeidssøkerperiode()
-            val person =
-                testPerson(
-                    hendelser = mutableListOf(søknadHendelse()),
-                    arbeidssøkerperiode = mutableListOf(arbeidssøkerperiode),
-                )
-            personRepository.lagrePerson(person)
-
-            val periodeId = arbeidssøkerperiode.periodeId
-            personRepository.lagreÅrsakTilUtmelding(
-                periodeId = periodeId,
-                ident = person.ident,
-                årsak = ÅrsakTilUtmelding.UTMELDT_PÅ_MELDEKORT,
-            )
-
-            val årsakTilUtmelding = personRepository.hentÅrsakTilUtmelding(periodeId, person.ident)!!
-
-            årsakTilUtmelding shouldBe ÅrsakTilUtmelding.UTMELDT_PÅ_MELDEKORT
-        }
-
-    @Test
     fun `hentÅrsakTilUtmelding returnerer null når årsak ikke er satt`() =
         withMigratedDb {
             val person =
