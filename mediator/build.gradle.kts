@@ -50,7 +50,7 @@ dependencies {
     paavegneavSchema("no.nav.paw.arbeidssokerregisteret.api:bekreftelse-paavegneav-schema:1.26.05.04.35-1")
     mainavroSchema("no.nav.paw.arbeidssokerregisteret.api:main-avro-schema:1.13764081353.1-2")
 
-    implementation("com.fasterxml.uuid:java-uuid-generator:5.2.0")
+    implementation("com.fasterxml.uuid:java-uuid-generator:5.2.1")
 
     schema("no.nav.paw.arbeidssokerregisteret.api:bekreftelsesmelding-schema:1.26.05.04.35-1")
 
