@@ -1,5 +1,9 @@
 package no.nav.dagpenger.rapportering.personregister.mediator.tjenester
 
+import ch.qos.logback.classic.Level
+import ch.qos.logback.classic.Logger
+import ch.qos.logback.classic.spi.ILoggingEvent
+import ch.qos.logback.core.read.ListAppender
 import com.github.navikt.tbd_libs.rapids_and_rivers.test_support.TestRapid
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
@@ -16,8 +20,10 @@ import no.nav.dagpenger.rapportering.personregister.mediator.db.PersonRepository
 import no.nav.dagpenger.rapportering.personregister.mediator.utils.MetrikkerTestUtil.behandlingsresultatMetrikker
 import no.nav.dagpenger.rapportering.personregister.mediator.utils.UUIDv7
 import no.nav.dagpenger.rapportering.personregister.modell.hendelser.VedtakHendelse
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.slf4j.LoggerFactory
 import tools.jackson.databind.ObjectMapper
 import java.time.LocalDate
 import java.time.LocalDate.now
@@ -29,6 +35,11 @@ class BehandlingsresultatMottakTest {
     private val personMediator = mockk<PersonMediator>(relaxed = true)
     private val fremtidigHendelseMediator = mockk<FremtidigHendelseMediator>(relaxed = true)
     private val meldingerRepository = mockk<MeldingerRepository>(relaxed = true)
+
+    private val logger = LoggerFactory.getLogger(BehandlingsresultatMottak::class.java) as Logger
+    private val sikkerlogg = LoggerFactory.getLogger("tjenestekall") as Logger
+    private val loggAppender = ListAppender<ILoggingEvent>()
+    private val sikkerloggAppender = ListAppender<ILoggingEvent>()
 
     init {
         BehandlingsresultatMottak(
@@ -44,6 +55,16 @@ class BehandlingsresultatMottakTest {
     @BeforeEach
     fun setup() {
         testRapid.reset()
+        loggAppender.start()
+        sikkerloggAppender.start()
+        logger.addAppender(loggAppender)
+        sikkerlogg.addAppender(sikkerloggAppender)
+    }
+
+    @AfterEach
+    fun tearDown() {
+        logger.detachAppender(loggAppender)
+        sikkerlogg.detachAppender(sikkerloggAppender)
     }
 
     @Test
@@ -100,6 +121,7 @@ class BehandlingsresultatMottakTest {
 
         verify { personRepository.slettFremtidigeVedtakHendelser(eq(ident), behandlingskjedeId) }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
 
         hendelser.size shouldBe 1
         hendelser[0].ident shouldBe ident
@@ -164,6 +186,7 @@ class BehandlingsresultatMottakTest {
 
         verify { personRepository.slettFremtidigeVedtakHendelser(eq(ident), behandlingskjedeId) }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
 
         hendelser.size shouldBe 1
         hendelser[0].ident shouldBe ident
@@ -288,6 +311,7 @@ class BehandlingsresultatMottakTest {
 
         verify { personMediator.behandle(any<VedtakHendelse>()) }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -346,6 +370,7 @@ class BehandlingsresultatMottakTest {
             )
         }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -405,6 +430,7 @@ class BehandlingsresultatMottakTest {
             )
         }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -468,6 +494,7 @@ class BehandlingsresultatMottakTest {
             )
         }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -525,6 +552,7 @@ class BehandlingsresultatMottakTest {
             )
         }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -580,6 +608,7 @@ class BehandlingsresultatMottakTest {
             )
         }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -629,6 +658,7 @@ class BehandlingsresultatMottakTest {
         fremtidigeHendelser[0].sluttTidspunkt shouldBe tilOgMed.atStartOfDay()
 
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -676,6 +706,7 @@ class BehandlingsresultatMottakTest {
         fremtidigeHendelser.any { it.referanseId == "FREMTIDIG-STANS-$behandlingId-0" } shouldBe true
 
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -723,6 +754,7 @@ class BehandlingsresultatMottakTest {
         fremtidigeHendelser[0].referanseId shouldBe "FREMTIDIG-STANS-$behandlingId-0"
 
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -769,6 +801,57 @@ class BehandlingsresultatMottakTest {
         fremtidigeHendelser.size shouldBe 0
 
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
+    }
+
+    @Test
+    fun `rettighetsperiode med opprinnelse Arvet og både fraOgMed og tilOgMed i fortid skal ikke behandles og ikke logges som warn`() {
+        val behandlingId = UUIDv7.newUuid().toString()
+        val behandlingskjedeId = UUIDv7.newUuid().toString()
+        val ident = "12345678903"
+        val fraOgMed = now().minusDays(30)
+        val tilOgMed = now().minusDays(1)
+        val rettighetsperioder =
+            """
+            [
+                {
+                  "fraOgMed": "$fraOgMed",
+                  "tilOgMed": "$tilOgMed",
+                  "harRett": false,
+                  "opprinnelse": "Arvet"
+                }
+            ]
+            """.trimIndent()
+
+        testRapid.sendTestMessage(
+            """
+            {
+              "@event_name": "behandlingsresultat",
+              "behandlingId": "$behandlingId",
+              "behandlingskjedeId": "$behandlingskjedeId",
+              "behandletHendelse": { "datatype": "string", "id": "abc", "type": "Søknad" },
+              "automatisk": true,
+              "ident": "$ident",
+              "opplysninger": [],
+              "rettighetsperioder": $rettighetsperioder
+            }
+            """.trimIndent(),
+        )
+
+        verify { personMediator wasNot Called }
+        verify { fremtidigHendelseMediator wasNot Called }
+        sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
+        sjekkIngenLoggetSomIkkeBehandlet()
+    }
+
+    private fun ListAppender<ILoggingEvent>.ikkeBehandletMeldinger() =
+        list
+            .filter { it.level == Level.WARN && it.formattedMessage.startsWith("Rettighetsperiode behandles ikke") }
+            .map { it.formattedMessage }
+
+    private fun sjekkIngenLoggetSomIkkeBehandlet() {
+        loggAppender.ikkeBehandletMeldinger() shouldBe emptyList()
+        sikkerloggAppender.ikkeBehandletMeldinger() shouldBe emptyList()
     }
 
     private fun sjekkLagretInnkommendeMelding(

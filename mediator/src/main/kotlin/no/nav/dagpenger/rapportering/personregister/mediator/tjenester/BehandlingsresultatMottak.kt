@@ -109,6 +109,7 @@ class BehandlingsresultatMottak(
                         val fraOgMed = rettighetsperiode["fraOgMed"].asLocalDate()
                         val tilOgMed = rettighetsperiode["tilOgMed"]?.asLocalDate()
                         val harRett = rettighetsperiode["harRett"].asBoolean()
+                        var behandlet = false
 
                         if (rettighetsperiodenSkalBehandlesNå(opprinnelse, fraOgMed)) {
                             logger.info {
@@ -130,6 +131,7 @@ class BehandlingsresultatMottak(
                                     behandlingskjedeId = behandlingskjedeId,
                                 )
                             personMediator.behandle(vedtakHendelse)
+                            behandlet = true
                         }
 
                         if (rettighetsperiodenSkalBehandlesSomFremtidigStart(fraOgMed)) {
@@ -151,7 +153,9 @@ class BehandlingsresultatMottak(
                                     behandlingskjedeId = behandlingskjedeId,
                                 ),
                             )
+                            behandlet = true
                         }
+
                         if (tilOgMed != null && rettighetsperiodenSkalBehandlesSomFremtidigStans(tilOgMed)) {
                             logger.info {
                                 "Rettighetsperiode med fremtidig stans legges inn i fremtidig_hendelse: fraOgMed=$fraOgMed, tilOgMed=$tilOgMed, harRett=$harRett"
@@ -171,6 +175,16 @@ class BehandlingsresultatMottak(
                                     behandlingskjedeId = behandlingskjedeId,
                                 ),
                             )
+                            behandlet = true
+                        }
+
+                        if (!behandlet && opprinnelse != OPPRINNELSE_PÅ_RETTIGHETSPERIODER_SOM_ER_BEHANDLET_TIDLIGERE) {
+                            logger.error {
+                                "Rettighetsperiode behandles ikke: fraOgMed=$fraOgMed, tilOgMed=$tilOgMed, harRett=$harRett"
+                            }
+                            sikkerlogg.error {
+                                "Rettighetsperiode behandles ikke: fraOgMed=$fraOgMed, tilOgMed=$tilOgMed, harRett=$harRett, ident=$ident"
+                            }
                         }
                     }
             } catch (e: Exception) {
