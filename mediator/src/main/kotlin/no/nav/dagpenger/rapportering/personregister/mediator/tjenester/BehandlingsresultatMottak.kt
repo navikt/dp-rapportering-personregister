@@ -178,11 +178,11 @@ class BehandlingsresultatMottak(
                             behandlet = true
                         }
 
-                        if (!behandlet) {
-                            logger.warn {
+                        if (!behandlet && opprinnelse != OPPRINNELSE_PÅ_RETTIGHETSPERIODER_SOM_ER_BEHANDLET_TIDLIGERE) {
+                            logger.error {
                                 "Rettighetsperiode behandles ikke: fraOgMed=$fraOgMed, tilOgMed=$tilOgMed, harRett=$harRett"
                             }
-                            sikkerlogg.warn {
+                            sikkerlogg.error {
                                 "Rettighetsperiode behandles ikke: fraOgMed=$fraOgMed, tilOgMed=$tilOgMed, harRett=$harRett, ident=$ident"
                             }
                         }

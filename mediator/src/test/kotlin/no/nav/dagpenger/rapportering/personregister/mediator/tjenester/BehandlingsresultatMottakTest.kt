@@ -370,7 +370,7 @@ class BehandlingsresultatMottakTest {
             )
         }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
-        sjekkLoggetSomIkkeBehandlet("fraOgMed=${now().minusDays(14)}, tilOgMed=null, harRett=true", ident)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -430,7 +430,7 @@ class BehandlingsresultatMottakTest {
             )
         }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
-        sjekkLoggetSomIkkeBehandlet("fraOgMed=${now()}, tilOgMed=null, harRett=true", ident)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     @Test
@@ -805,7 +805,7 @@ class BehandlingsresultatMottakTest {
     }
 
     @Test
-    fun `rettighetsperiode med opprinnelse Arvet og både fraOgMed og tilOgMed i fortid skal ikke behandles og logges som warn`() {
+    fun `rettighetsperiode med opprinnelse Arvet og både fraOgMed og tilOgMed i fortid skal ikke behandles og ikke logges som warn`() {
         val behandlingId = UUIDv7.newUuid().toString()
         val behandlingskjedeId = UUIDv7.newUuid().toString()
         val ident = "12345678903"
@@ -841,22 +841,13 @@ class BehandlingsresultatMottakTest {
         verify { personMediator wasNot Called }
         verify { fremtidigHendelseMediator wasNot Called }
         sjekkLagretInnkommendeMelding(ident, behandlingId, behandlingskjedeId, rettighetsperioder)
-        sjekkLoggetSomIkkeBehandlet("fraOgMed=$fraOgMed, tilOgMed=$tilOgMed, harRett=false", ident)
+        sjekkIngenLoggetSomIkkeBehandlet()
     }
 
     private fun ListAppender<ILoggingEvent>.ikkeBehandletMeldinger() =
         list
             .filter { it.level == Level.WARN && it.formattedMessage.startsWith("Rettighetsperiode behandles ikke") }
             .map { it.formattedMessage }
-
-    private fun sjekkLoggetSomIkkeBehandlet(
-        periode: String,
-        ident: String,
-    ) {
-        // Ident skal kun logges i sikkerlogg
-        loggAppender.ikkeBehandletMeldinger() shouldBe listOf("Rettighetsperiode behandles ikke: $periode")
-        sikkerloggAppender.ikkeBehandletMeldinger() shouldBe listOf("Rettighetsperiode behandles ikke: $periode, ident=$ident")
-    }
 
     private fun sjekkIngenLoggetSomIkkeBehandlet() {
         loggAppender.ikkeBehandletMeldinger() shouldBe emptyList()
